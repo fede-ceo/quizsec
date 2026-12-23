@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Sicurezza Informatica — 30 Schede (300 Domande)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f9;
+    --text: #182032;
+    --text-muted: #5a657d;
+    --border: #dce3f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #283548;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --success: #22c55e;
+    --success-soft: rgba(34, 197, 94, 0.16);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.18);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+  .btn-danger {
+    background: var(--danger-soft);
+    border-color: transparent;
+    color: var(--danger);
+  }
+  .btn-danger:hover:not(:disabled) {
+    border-color: var(--danger);
+  }
+  .btn-warning {
+    background: var(--warning-soft);
+    border-color: transparent;
+    color: var(--warning);
+  }
+  .btn-warning:hover:not(:disabled) {
+    border-color: var(--warning);
+  }
+  .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+
+  /* Stats & Controls */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-value { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
+
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .quick-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .toggles label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggles input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+  }
+
+  /* Schede Grid */
+  .schede-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .scheda-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .scheda-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .scheda-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .scheda-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .score-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .score-badge.good { background: var(--success-soft); color: var(--success); }
+  .score-badge.mid { background: var(--warning-soft); color: var(--warning); }
+  .score-badge.low { background: var(--danger-soft); color: var(--danger); }
+
+  .scheda-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .scheda-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Quiz View */
+  .hidden { display: none !important; }
+  .quiz-box {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .quiz-title { font-size: 1.15rem; font-weight: 800; }
+  .quiz-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.96rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .option-btn:disabled { cursor: default; }
+  .option-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .explanation-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    font-size: 0.92rem;
+  }
+  .explanation-box.is-correct {
+    border-left-color: var(--success);
+    background: var(--success-soft);
+  }
+  .explanation-box.is-wrong {
+    border-left-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .explanation-title {
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .kbd-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  /* Results View */
+  .result-card {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .result-score {
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 10px 0 4px;
+  }
+  .result-score.pass { color: var(--success); }
+  .result-score.fail { color: var(--danger); }
+  .result-sub { color: var(--text-muted); margin-bottom: 20px; }
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .review-list {
+    text-align: left;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .review-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--danger);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.9rem;
+  }
+  .review-q { font-weight: 700; margin-bottom: 6px; }
+  .review-ans-wrong { color: var(--danger); font-weight: 600; }
+  .review-ans-right { color: var(--success); font-weight: 600; }
+  .review-exp { color: var(--text-muted); margin-top: 6px; font-size: 0.85rem; }
+
+  @media (max-width: 600px) {
+    .question-card { padding: 18px 15px; }
+    .q-text { font-size: 1.05rem; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Sicurezza Informatica — Quiz Interattivo</h1>
+      <p>30 Schede · 300 Domande con spiegazioni · Funziona 100% offline</p>
+    </div>
+    <div class="header-actions">
+      <button id="themeBtn" class="btn btn-sm" title="Cambia tema">Tema scuro</button>
+      <button id="resetBtn" class="btn btn-sm btn-danger" title="Azzera punteggi ed errori salvati">Reset progressi</button>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <section id="homeView">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Schede completate</div>
+        <div class="stat-value" id="statCompleted">0 / 30</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Media miglior punteggio</div>
+        <div class="stat-value" id="statAvg">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Errori da ripassare</div>
+        <div class="stat-value" id="statWrong">0</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="quick-modes">
+          <button class="btn btn-primary" onclick="startRandomExam(30)">Esame Casuale (30 domande)</button>
+          <button class="btn" onclick="startRandomExam(15)">Simulazione Rapida (15)</button>
+          <button class="btn btn-warning" id="btnReviewWrong" onclick="startWrongReview()">Ripassa gli Errori (0)</button>
+        </div>
+        <input type="search" id="searchInput" class="search-input" placeholder="Cerca scheda o argomento (es. AES, IPSec, Tor)...">
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="optShuffleAnswers" checked> Mescola ordine risposte</label>
+        <label><input type="checkbox" id="optShuffleQuestions"> Mescola ordine domande nelle schede</label>
+      </div>
+    </div>
+
+    <div id="schedeGrid" class="schede-grid"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quizView" class="quiz-box hidden">
+    <div class="quiz-header">
+      <button class="btn btn-sm" onclick="goHome()">← Tutte le schede</button>
+      <div class="quiz-title" id="quizTitle"></div>
+      <div class="quiz-meta">
+        <span id="quizCounter">1 / 10</span>
+        <span id="quizScore">Punti: 0</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="question-card">
+      <div class="q-tag" id="qTag"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="options-list" id="optionsList"></div>
+      <div class="explanation-box hidden" id="explanationBox">
+        <div class="explanation-title" id="explanationTitle"></div>
+        <div id="explanationText"></div>
+      </div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn" id="btnPrev" onclick="prevQuestion()">← Precedente</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Avanti →</button>
+    </div>
+    <div class="kbd-hint">Scorciatoie tastiera: tasti <b>1-4</b> per rispondere · <b>Invio</b> o <b>→</b> per avanzare · <b>←</b> per tornare indietro</div>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section id="resultsView" class="hidden">
+    <div class="result-card">
+      <h2 id="resTitle">Quiz completato</h2>
+      <div class="result-score" id="resScore">0%</div>
+      <div class="result-sub" id="resSub"></div>
+      <div class="result-actions">
+        <button class="btn btn-warning hidden" id="btnRetryErrors" onclick="retrySessionErrors()">Ripeti solo gli errori</button>
+        <button class="btn btn-primary" id="btnRestartQuiz" onclick="restartCurrentQuiz()">Rifai questo quiz</button>
+        <button class="btn hidden" id="btnNextScheda" onclick="startNextScheda()">Scheda successiva →</button>
+        <button class="btn" onclick="goHome()">Torna alle schede</button>
+      </div>
+      <div id="reviewContainer" class="review-list hidden"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUIZ_DATA = [{"id": 1, "title": "Scheda 1 — Sicurezza e Attacchi", "questions": [{"q": "L’insieme delle misure adottate per proteggere i dati durante la loro trasmissione attraverso una serie di reti interconnesse:", "options": ["Computer Security", "Network Security", "Internet Security", "Access Security"], "answer": 2, "exp": "L'Internet Security riguarda la protezione dei dati durante la trasmissione attraverso una serie di reti interconnesse."}, {"q": "Quali aspetti non sono da considerare fondamentali nella progettazione di un sistema di sicurezza:", "options": ["Gestione delle informazioni segrete", "Analisi dei potenziali attacchi", "Praticabilità", "Posizione fisica del server"], "answer": 3, "exp": "Nella progettazione logica di un sistema di sicurezza i pilastri sono gestione dei segreti, analisi degli attacchi e praticabilità, non la posizione fisica del server."}, {"q": "Un attacco alla sicurezza è:", "options": ["Qualsiasi azione che compromette la sicurezza delle informazioni", "Processo progettato per rilevare, prevenire o riparare i danni prodotti da un attacco alla sicurezza", "Servizio che migliora la sicurezza dei sistemi di elaborazione e trasmissione", "La cancellazione di informazioni"], "answer": 0, "exp": "Per definizione (RFC 2828 / X.800), un attacco alla sicurezza è qualsiasi azione che compromette la sicurezza delle informazioni possedute da un'organizzazione."}, {"q": "Una minaccia è:", "options": ["Un potenziale pericolo", "Un attacco", "Un tipo di attacco", "Una violazione"], "answer": 0, "exp": "Una minaccia rappresenta un potenziale pericolo di violazione della sicurezza, mentre l'attacco è la sua concreta attuazione."}, {"q": "Un attacco passivo tenta di:", "options": ["Modificare le informazioni", "Rilevare o utilizzare le informazioni del sistema ma non agisce sulle sue risorse", "Alterare il funzionamento di un sistema", "Inibire il funzionamento di un sistema"], "answer": 1, "exp": "Gli attacchi passivi consistono nell'intercettazione o monitoraggio delle trasmissioni senza alterare i dati né le risorse di sistema."}, {"q": "Quando un sistema è sottoposto ad un attacco passivo:", "options": ["Il destinatario dei messaggi non riceve niente", "Il mittente dei messaggi capisce che la trasmissione non va a buon fine", "I messaggi sono inviati e ricevuti in maniera apparentemente normale", "Il destinatario si accorge che qualcuno sta ascoltando la trasmissione"], "answer": 2, "exp": "Poiché l'attacco passivo non altera i dati, è molto difficile da rilevare: mittente e destinatario comunicano in modo apparentemente normale."}, {"q": "In un attacco passivo di analisi del traffico:", "options": ["Se il traffico è cifrato non ci sono problemi", "Anche se il traffico è cifrato, l'attaccante riesce lo stesso a leggere il messaggio", "Il destinatario si accorge dell'attacco", "L'attaccante riesce ad estrarre informazioni sul tipo di trasmissione"], "answer": 3, "exp": "Anche con traffico cifrato, l'analisi del traffico consente di osservare frequenza, lunghezza e identità degli host per dedurre la natura della comunicazione."}, {"q": "Un attacco attivo prevede:", "options": ["La modifica del flusso dei dati o la creazione di un flusso falsificato", "Necessariamente l'interazione con il mittente del messaggio", "La precedente realizzazione di un attacco passivo", "Necessariamente l'accesso ai dati trasmessi"], "answer": 0, "exp": "Gli attacchi attivi comportano una modifica del flusso di dati o la creazione di un flusso fraudolento (mascheramento, replay, modifica, DoS)."}, {"q": "Quali di questi attacchi non è attivo:", "options": ["Ripetizione", "Mascheramento", "Denial-of-Service", "Analisi del traffico"], "answer": 3, "exp": "L'analisi del traffico è un attacco passivo, insieme all'intercettazione del contenuto dei messaggi."}, {"q": "Un attaccante tenta di accedere all'account di posta di un altro utente, si tratta di un attacco di:", "options": ["Mascheramento", "Denial-of-Service", "Intercettazione", "Modifica dei messaggi"], "answer": 0, "exp": "Nel mascheramento (masquerade) un'entità finge di essere un'altra entità per ottenere privilegi o accedere alle sue risorse."}]}, {"id": 2, "title": "Scheda 2 — Servizi e Meccanismi di Sicurezza", "questions": [{"q": "Quali di queste categorie non fa parte dei servizi di sicurezza:", "options": ["Autenticazione", "Privacy", "Integrità dei dati", "Segretezza dei dati"], "answer": 1, "exp": "I servizi di sicurezza X.800 sono: Autenticazione, Controllo degli accessi, Segretezza dei dati, Integrità dei dati e Non ripudiabilità."}, {"q": "Il servizio di autenticazione garantisce:", "options": ["La riservatezza di una comunicazione", "Lo scambio di chiavi", "La segretezza dei dati", "L'autenticità di una comunicazione"], "answer": 3, "exp": "L'autenticazione assicura che una comunicazione sia autentica e che l'entità dichiarata sia effettivamente chi dice di essere."}, {"q": "Il servizio di controllo degli accessi definisce:", "options": ["Chi può avere accesso a una risorsa, in quali condizioni può farlo e cosa può farne", "Come impedire gli accessi", "Quanti utenti possono accedere", "La politica di invio dei dati"], "answer": 0, "exp": "Il controllo degli accessi limita e controlla l'accesso a sistemi e applicazioni stabilendo chi accede, a quali condizioni e con quali permessi."}, {"q": "Quale servizio si occupa di proteggere il flusso dei dati dall'analisi:", "options": ["Crittografia", "Segretezza del traffico", "Autenticazione dell'entità peer", "Integrità dei dati"], "answer": 1, "exp": "La segretezza del traffico protegge le informazioni che potrebbero essere dedotte dall'osservazione dei flussi (sorgente, destinazione, frequenza, lunghezza)."}, {"q": "Il servizio di Integrità dei dati garantisce che:", "options": ["Il destinatario sia autenticato", "I dati ricevuti non sono stati modificati", "Il mittente sia autenticato", "La comunicazione sia cifrata"], "answer": 1, "exp": "L'integrità assicura che i dati ricevuti corrispondano esattamente a quelli inviati, senza alterazioni, inserimenti o cancellazioni."}, {"q": "Il servizio di non ripudiabilità impedisce che:", "options": ["Il messaggio sia modificato", "Il destinatario conosca il mittente", "Il mittente possa inviare più messaggi", "Il mittente neghi di aver inviato il messaggio"], "answer": 3, "exp": "La non ripudiabilità impedisce sia al mittente di negare l'invio sia al destinatario di negare la ricezione di un messaggio."}, {"q": "I Meccanismi di Sicurezza si dividono in:", "options": ["Specifici e alternativi", "Generici e pervasivi", "Specifici e diretti", "Specifici e pervasivi"], "answer": 3, "exp": "Lo standard X.800 classifica i meccanismi di sicurezza in Specifici (legati a un livello protocollare) e Pervasivi (non specifici di un singolo servizio)."}, {"q": "Il Controllo dell'Instradamento è:", "options": ["Un Meccanismo di Sicurezza pervasivo", "Un Meccanismo di Sicurezza orientato alla riduzione dei tempi di trasmissione", "Un Meccanismo di Sicurezza da utilizzare nel caso si sospetti di essere sottoposti ad attacco in certi punti della rete", "Un Meccanismo di Sicurezza specifico orientato all'integrità dei dati"], "answer": 2, "exp": "Il controllo dell'instradamento consente di scegliere percorsi fisicamente sicuri e di cambiare rotta se si sospettano violazioni lungo determinati tratti di rete."}, {"q": "I Meccanismi di Sicurezza pervasivi sono:", "options": ["Specifici del servizio di sicurezza", "Specifici del livello del protocollo", "Orientati all'autenticazione", "Applicabili a diversi servizi di sicurezza"], "answer": 3, "exp": "I meccanismi pervasivi (come audit, rilevamento eventi, recupero) non sono vincolati a uno specifico servizio o livello di protocollo."}, {"q": "Nel modello generale per la sicurezza di rete esistono sempre:", "options": ["Una terza parte fidata", "Un componente per la trasformazione delle informazioni", "Un attaccante che intercetta il messaggio", "Un componente per l'accesso alle informazioni segrete"], "answer": 1, "exp": "Ogni tecnica di sicurezza nel modello generale prevede una trasformazione legata alla sicurezza (es. cifratura) e informazioni segrete condivise dai due soggetti."}]}, {"id": 3, "title": "Scheda 3 — Crittografia Simmetrica e Cesare", "questions": [{"q": "Cosa si intende per crittografia simmetrica:", "options": ["Cifratura e decifratura funzionano allo stesso modo", "Il testo cifrato si presenta simmetrico", "Cifratura e decifratura usano la stessa chiave", "Cifratura e decifratura usano due chiavi tra di loro simmetriche"], "answer": 2, "exp": "Nella crittografia simmetrica (o convenzionale) mittente e destinatario condividono e utilizzano la medesima chiave segreta."}, {"q": "Cosa si intende col termine criptologia:", "options": ["L'insieme di crittografia e analisi crittografica", "La cripto-analisi", "L'insieme delle tecniche di attacco crittografico", "L'insieme di tecniche per la crittografia"], "answer": 0, "exp": "La criptologia comprende sia la crittografia (progettazione di cifrari) sia la crittoanalisi (studio delle tecniche per violarli)."}, {"q": "Quali di questi elementi non fa parte del modello di cifratura simmetrico:", "options": ["Testo cifrato", "Chiave segreta", "Terza parte fidata", "Algoritmo di decrittografia"], "answer": 2, "exp": "I 5 ingredienti del modello simmetrico sono: testo in chiaro, algoritmo di cifratura, chiave segreta, testo cifrato e algoritmo di decifratura."}, {"q": "Quale delle seguenti affermazioni è vera:", "options": ["L'algoritmo di cifratura deve essere necessariamente segreto", "L'attaccante non deve conoscere l'algoritmo di decifratura", "La chiave deve restare segreta", "L'attaccante non deve conoscere copie testo in chiaro/cifrato"], "answer": 2, "exp": "Per il principio di Kerckhoffs, la sicurezza di un cifrario deve dipendere unicamente dalla segretezza della chiave, non dalla segretezza dell'algoritmo."}, {"q": "L'attacco 'Testo in chiaro noto' prevede:", "options": ["La conoscenza soltanto dell'algoritmo di cifratura", "La disponibilità di più testi cifrati", "La disponibilità di un solo testo cifrato", "La disponibilità di più coppie di testo in chiaro e cifrato"], "answer": 3, "exp": "Nell'attacco Known-Plaintext il crittoanalista dispone di una o più coppie (testo in chiaro, testo cifrato) generate con la stessa chiave."}, {"q": "L'attacco 'Testo in chiaro scelto' prevede:", "options": ["La possibilità per il criptanalista di scegliere il testo in chiaro da cifrare", "La conoscenza della lunghezza della chiave segreta", "La possibilità per il criptanalista di scegliere il testo cifrato", "La possibilità per il criptanalista di scegliere indistintamente il testo cifrato o quello in chiaro"], "answer": 0, "exp": "Nell'attacco Chosen-Plaintext l'attaccante può far cifrare dal sistema dei testi in chiaro scelti ad hoc per analizzarne l'output."}, {"q": "Nel caso di chiave a 56 bit, l'attacco a forza bruta (10^6 crittografie/µs), per avere successo, impiega:", "options": ["circa 10 minuti", "circa 10 ore", "circa 10 giorni", "circa 10 anni"], "answer": 1, "exp": "Con 10^12 cifrature al secondo, esplorare metà dello spazio delle chiavi (2^55 ≈ 3,6 × 10^16) richiede circa 36.000 secondi, cioè circa 10 ore."}, {"q": "Nella cifratura di Giulio Cesare che cosa si può dire dell'attacco a forza bruta:", "options": ["Non è efficace", "La conoscenza della lingua del messaggio dà un vantaggio a questo tipo di attacco", "Non serve conoscere l'algoritmo di cifratura", "Funziona ma impiega molto tempo"], "answer": 1, "exp": "Provando tutte le 25 chiavi possibili, conoscere la lingua del messaggio permette di riconoscere immediatamente quale risultato ha senso."}, {"q": "DJBP è un testo cifrato, secondo la cifratura di Giulio Cesare, del seguente testo in chiaro:", "options": ["CAIO", "CIAO", "CANE", "CARO"], "answer": 1, "exp": "Spostando ogni lettera di DJBP indietro di 1 posizione nell'alfabeto inglese (K=1): D→C, J→I, B→A, P→O si ottiene CIAO."}, {"q": "Conoscendo la seguente coppia testo in chiaro/testo cifrato BASE/AZRD secondo la cifratura di Giulio Cesare, determinare la chiave segreta K:", "options": ["1", "26", "25", "3"], "answer": 2, "exp": "Ogni lettera indietreggia di 1 posizione (B→A, A→Z, S→R, E→D), che in aritmetica modulo 26 corrisponde a uno spostamento in avanti di K = 25."}]}, {"id": 4, "title": "Scheda 4 — Cifrari Classici e Trasposizione", "questions": [{"q": "La cifratura monoalfabetica si presenta come:", "options": ["Uguale alla cifratura di Cesare", "La cifratura di Cesare ma con un numero di chiavi pari a 26!", "Una cifratura inattaccabile", "Facile da attaccare anche se non si conosce la natura del testo in chiaro"], "answer": 1, "exp": "Una sostituzione monoalfabetica arbitraria mappa le 26 lettere in una qualsiasi delle 26! (circa 4×10^26) permutazioni possibili."}, {"q": "La cifratura Playfair opera:", "options": ["Sui digrammi", "Sui trigrammi", "Su una tabella di cifratura 6x5", "Sulle singole lettere"], "answer": 0, "exp": "Il cifrario Playfair è un cifrario a sostituzione poligrafica che cifra coppie di lettere (digrammi) mediante una matrice 5×5."}, {"q": "Nella cifratura Playfair una coppia di lettere viene:", "options": ["Codificata in una terna di lettere", "Codificata in una coppia di lettere dipendente dalla posizione relativa di tali lettere nella tabella di cifratura", "Codificata in più coppie di lettere", "Codificata in una coppia permutata"], "answer": 1, "exp": "Nella matrice 5×5 le regole di sostituzione dipendono dal fatto che le due lettere siano sulla stessa riga, stessa colonna o vertici di un rettangolo."}, {"q": "La cifratura di Vernam prevede:", "options": ["Una decifratura con un'operazione diversa da quella in cifratura", "Una chiave lunga quanto il testo in chiaro e un'operazione di OR", "Una cifratura a blocchi", "Una chiave lunga quanto il testo in chiaro e un'operazione di XOR"], "answer": 3, "exp": "Il cifrario di Vernam esegue lo XOR bit a bit tra il testo in chiaro e una chiave di pari lunghezza."}, {"q": "Dato K=1101 e P=1101 determinare il testo cifrato:", "options": ["Il testo cifrato è 0000", "Il testo cifrato è 0001", "Il testo cifrato è 1000", "Il testo cifrato è 1111"], "answer": 0, "exp": "Applicando lo XOR bit a bit tra due sequenze identiche (1101 ⊕ 1101) si ottiene sempre 0000."}, {"q": "La tecnica One-Time Pad è inviolabile in quanto:", "options": ["Non prevede l'uso di chiavi", "La chiave è usata una sola volta", "La chiave è molto lunga", "La chiave è lunga quanto il testo cifrato e usata una sola volta"], "answer": 3, "exp": "Il One-Time Pad garantisce segretezza perfetta se la chiave è realmente casuale, lunga quanto il messaggio e mai riutilizzata."}, {"q": "La tecnica Rail Fence è:", "options": ["Una tecnica basata su macchine a rotazione", "Una tecnica a trasposizione", "Una tecnica a sostituzione", "Una tecnica che usa una cifratura a blocchi"], "answer": 1, "exp": "Rail Fence non sostituisce i caratteri ma ne cambia l'ordine scrivendoli a zig-zag su più righe e leggendoli riga per riga."}, {"q": "Il seguente testo cifrato BOAOTNUNFRUA secondo la tecnica Rail Fence equivale al testo in chiaro:", "options": ["Tanti auguri", "Buonanotte", "Buona fortuna", "Buona serata"], "answer": 2, "exp": "Dividendo a metà le 12 lettere (BOAOTN / UNFRUA) e alternandole una per riga si ricompone B-U-O-N-A-F-O-R-T-U-N-A (Buona fortuna)."}, {"q": "Il seguente testo cifrato ASTENAIXTIUTTLAY secondo la tecnica di trasposizione a righe (4 righe e chiave K=3124) equivale al testo in chiaro:", "options": ["Tanti saluti a x e y", "Tanti saluti a te xy", "Tanti saluti a tutti", "Salutatemi tutti"], "answer": 1, "exp": "Disponendo le colonne secondo la chiave 3-1-2-4 (col.2=ASTE, col.3=NAIX, col.1=TIUT, col.4=TLAY) e leggendo per righe si ottiene TANTI SALUTI A TE XY."}, {"q": "Quale affermazione è sbagliata:", "options": ["Le macchine a rotazione effettuano una cifratura a flusso", "Nelle macchine a rotazione il numero di cilindri determina la complessità della cifratura", "Nelle macchine a rotazione l'input di una cifra non determina un cambiamento di stato della macchina", "Nelle macchine a rotazione ogni cilindro ha 26 terminali di ingresso e 26 di uscita"], "answer": 2, "exp": "È falso: ad ogni carattere cifrato il cilindro ruota di una posizione, cambiando lo stato della macchina e quindi l'alfabeto di sostituzione."}]}, {"id": 5, "title": "Scheda 5 — Cifratura a Blocchi e Feistel", "questions": [{"q": "La cifratura a blocchi è:", "options": ["Più vantaggiosa di quella a flussi", "Più complessa di quella a flussi", "Basata sull'elaborazione di un blocco di testo in chiaro", "Dipendente solo da sottoparti della chiave"], "answer": 2, "exp": "Un cifrario a blocchi tratta un blocco di testo in chiaro di dimensione fissa (es. 64 o 128 bit) producendo un blocco cifrato della stessa lunghezza."}, {"q": "La cifratura a blocchi ideale non è praticabile perché:", "options": ["Dovrebbe avere risorse infinite per la cifratura", "Lo spazio delle chiavi possibili sarebbe limitato", "Non sarebbe comunque sicura", "La chiave sarebbe molto lunga"], "answer": 3, "exp": "Per un blocco da n bit, una sostituzione ideale richiederebbe una chiave (tabella di mappatura) di n × 2^n bit, enormemente troppo lunga."}, {"q": "La cifratura di Feistel:", "options": ["Usa una chiave molto lunga", "Usa un numero elevato di fasi", "Usa una dimensione del blocco e della chiave praticabile", "Usa algoritmi diversi in cifratura e decifratura"], "answer": 2, "exp": "Feistel approssima il cifrario ideale alternando più round di sostituzione e permutazione, mantenendo blocco (es. 64/128 bit) e chiave gestibili."}, {"q": "La cifratura di Feistel mette in pratica i concetti di:", "options": ["Sostituzione e confusione", "Diffusione e sostituzione", "Diffusione e confusione", "Diffusione e permutazione"], "answer": 2, "exp": "I principi di Shannon alla base della rete di Feistel sono la confusione (legame complesso tra chiave e testo cifrato) e la diffusione (dispersione della struttura statistica del testo in chiaro)."}, {"q": "Nella cifratura di Feistel cosa accade tra una fase e la successiva:", "options": ["La parte REi viene sostituita nella parte LEi+1", "La parte REi+1 viene sostituita nella parte LEi+1", "La parte REi+1 viene sostituita nella parte LEi", "La parte REi+1 viene permutata"], "answer": 0, "exp": "Nel passaggio da un round al successivo, la metà destra REi viene copiata direttamente nella nuova metà sinistra LEi+1."}, {"q": "Nella cifratura di Feistel accade che:", "options": ["Ogni fase usa la stessa sottochiave", "La parte LEi va in XOR con F(REi, Ki+1)", "La parte REi va in XOR con F(LEi, Ki+1)", "La parte LEi va in XOR con REi"], "answer": 1, "exp": "Ad ogni round la nuova metà destra è calcolata come REi+1 = LEi ⊕ F(REi, Ki+1)."}, {"q": "Nella decifratura di Feistel si ha che:", "options": ["Le sottochiavi sono in numero minore rispetto alla cifratura", "Le sottochiavi si usano in ordine inverso", "Le sottochiavi si usano nel medesimo ordine", "Le sottochiavi si usano in ordine inverso e permutate"], "answer": 1, "exp": "Cifratura e decifratura in una rete di Feistel usano lo stesso identico algoritmo, ma con le sottochiavi applicate in ordine inverso."}, {"q": "Nella decifratura di Feistel quale delle seguenti proprietà permette la generazione del corretto input della fase (i-1)-esima:", "options": ["F(REi-1, Ki) ⊕ F(REi-1, Ki)=0", "F(REi-1, Ki) ⊕ F(REi-1, Ki)=REi-1", "F(REi-1, Ki) ⊕ F(REi-1, Ki)=Ki", "F(REi-1, Ki) ⊕ F(REi-1, Ki)=1"], "answer": 0, "exp": "Poiché X ⊕ X = 0 e Y ⊕ 0 = Y, riapplicare la funzione F con gli stessi argomenti annulla il mascheramento applicato in cifratura."}, {"q": "Quale di queste affermazioni sulla nascita del DES non è corretta:", "options": ["Deriva da un algoritmo di nome LUCIFER", "Si basava sull'uso di strutture S-box", "Si basava sull'uso di blocchi di Feistel", "Usava una cifratura diversa dalla decifratura"], "answer": 3, "exp": "Basandosi su una rete di Feistel, il DES usa lo stesso algoritmo per cifratura e decifratura (con le sottochiavi in ordine inverso)."}, {"q": "Uno dei principali dubbi su DES riguardava:", "options": ["La ridotta dimensione del blocco dati", "La ridotta dimensione della lunghezza della chiave", "La ridotta dimensione della chiave rispetto a quello dell'algoritmo iniziale", "La complessità computazionale"], "answer": 2, "exp": "La riduzione della chiave dai 128 bit originali di LUCIFER ai 56 bit del DES (su indicazione della NSA) suscitò forti dubbi sulla resistenza alla forza bruta."}]}, {"id": 6, "title": "Scheda 6 — Algoritmo DES", "questions": [{"q": "L'algoritmo DES riceve in input:", "options": ["Blocco dati di 64 bit e chiave di 128 bit", "Blocco dati di 56 bit e chiave di 56 bit", "Blocco dati di 64 bit e chiave di 56 bit", "Blocco dati di 56 bit e chiave di 128 bit"], "answer": 2, "exp": "DES elabora blocchi di testo in chiaro da 64 bit usando una chiave effettiva da 56 bit (64 bit inclusi gli 8 bit di parità)."}, {"q": "L'algoritmo DES:", "options": ["Si basa sulla cifratura di Feistel", "Esegue una cifratura a flusso", "Non esegue permutazioni", "Usa 56 sottochiavi"], "answer": 0, "exp": "DES è un cifrario a blocchi basato su una rete di Feistel a 16 round, con 16 sottochiavi da 48 bit."}, {"q": "Nell'algoritmo DES i dati subiscono una permutazione iniziale:", "options": ["Basata sulla chiave di 56 bit", "Basata su una sottochiave", "Basata su una tabella", "Circolare a sinistra"], "answer": 2, "exp": "Prima dei 16 round, i 64 bit di input subiscono una permutazione iniziale fissa (IP) definita da una tabella predefinita."}, {"q": "I 64 bit in input a ciascuna fase:", "options": ["Vengono divisi in due metà, di cui una non viene elaborata ma solo scambiata di posto", "Vengono divisi in due metà che subiscono la stessa elaborazione", "Vengono divisi in due metà, di cui una non cambia di posizione", "Non vengono divisi in due metà"], "answer": 0, "exp": "Nella struttura di Feistel una metà passa direttamente come input della metà opposta al round successivo, garantendo l'invertibilità."}, {"q": "In ciascuna fase la parte Ri-1:", "options": ["Viene inizialmente espansa a 56 bit", "Non viene elaborata", "Viene inizialmente espansa a 48 bit e permutata", "Viene inizialmente espansa ma non permutata"], "answer": 2, "exp": "La funzione di espansione/permutazione E porta Ri-1 da 32 a 48 bit affinché possa andare in XOR con la sottochiave Ki da 48 bit."}, {"q": "In ciascuna fase la parte Ri-1:", "options": ["Va in XOR con la sottochiave Ki", "Va in XOR con la sottochiave Ki-1", "Dopo essere stata espansa e permutata va in XOR con la sottochiave Ki", "Dopo essere stata espansa e permutata va in XOR con l'altra metà"], "answer": 2, "exp": "Dopo la tabella di espansione E (32→48 bit), il risultato viene combinato tramite XOR con la sottochiave di fase Ki (48 bit)."}, {"q": "Nella funzione S-box i 6 bit di input sono così usati nella tabella di permutazione:", "options": ["Il 1° e il 6° indicano la colonna, mentre quelli dal 2° al 5° individuano la riga", "Il 1° e il 2° indicano la riga, mentre quelli dal 3° al 6° individuano la colonna", "Il 5° e il 6° indicano la riga, mentre quelli dal 1° al 4° individuano la colonna", "Il 1° e il 6° indicano la riga, mentre quelli dal 2° al 5° individuano la colonna"], "answer": 3, "exp": "I bit esterni (b1 e b6) selezionano una delle 4 righe, mentre i 4 bit interni (b2..b5) selezionano una delle 16 colonne della S-box."}, {"q": "Nella generazione della chiave DES:", "options": ["8 bit dei 64 sono scartati casualmente", "8 bit dei 64 che si trovano nelle posizioni multiple di 8 sono scartati", "Nessun bit viene scartato", "I primi 8 bit sono scartati"], "answer": 1, "exp": "Gli 8 bit nelle posizioni 8, 16, 24, 32, 40, 48, 56 e 64 erano usati come bit di parità e vengono scartati dalla permutazione PC-1, lasciando 56 bit."}, {"q": "I 56 bit della chiave DES:", "options": ["Sono divisi in due metà ciascuna delle quali subisce delle trasformazioni indipendenti", "Sono divisi in due metà ciascuna delle quali subisce le stesse trasformazioni", "Sono divisi in due metà una delle quali non subisce trasformazioni", "Sono divisi in due metà ma il risultato della permutazione ottenuta è lo stesso"], "answer": 0, "exp": "I 56 bit vengono divisi in due metà da 28 bit (Ci e Di) che subiscono scorrimenti circolari indipendenti ad ogni round."}, {"q": "Con il termine 'effetto valanga' si intende:", "options": ["L'aumento di complessità di un algoritmo di crittografia", "Testi in chiaro che differiscono di pochi bit sono codificati in testi cifrati molto diversi fra loro seppur codificati con la stessa chiave", "Testi in chiaro che differiscono di pochi bit sono codificati in testi cifrati molto diversi fra loro se codificati con una chiave diversa", "Testi in chiaro identici sono codificati in testi cifrati molto diversi fra loro seppur codificati con la stessa chiave"], "answer": 1, "exp": "L'effetto valanga fa sì che la modifica di un solo bit nel testo in chiaro (o nella chiave) provochi la variazione di circa metà dei bit del testo cifrato."}]}, {"id": 7, "title": "Scheda 7 — Algoritmo AES", "questions": [{"q": "L'algoritmo AES risolve il difetto di 3DES di:", "options": ["Lunghezza chiave ridotta", "Implementazione software molto lenta", "Cifratura diversa dalla decifratura", "Non sicurezza rispetto ad attacchi a forza bruta"], "answer": 1, "exp": "Il 3DES è sicuro ma molto lento in software (e usa blocchi da 64 bit); AES nasce per essere veloce ed efficiente anche via software."}, {"q": "Quale delle seguenti affermazioni è falsa:", "options": ["NIST richiedeva per AES l'uso di blocchi a 128 bit", "NIST richiedeva per AES l'uso di chiavi di differente lunghezza", "L'algoritmo Rijndael fu selezionato per AES", "L'algoritmo Rijndael si basa sui blocchi di Feistel"], "answer": 3, "exp": "AES (Rijndael) non utilizza una rete di Feistel, ma una rete a sostituzione e permutazione (SPN) che elabora l'intero blocco in parallelo."}, {"q": "L'algoritmo AES usa:", "options": ["Una dimensione di blocco di 64 bit", "Una dimensione di blocco di 128 bit e chiave di 56 bit", "Una dimensione di blocco di 128 bit e chiave di 128 bit", "Una dimensione di blocco di 128 bit e chiave di qualsiasi lunghezza"], "answer": 2, "exp": "AES utilizza blocchi fissi da 128 bit e chiavi da 128, 192 o 256 bit (nella versione base AES-128 la chiave è da 128 bit)."}, {"q": "L'algoritmo AES si basa su:", "options": ["Fasi composte da blocchi di Feistel", "Fasi composte da due funzioni", "Fasi composte da quattro funzioni", "Fasi composte da funzioni di permutazione"], "answer": 2, "exp": "Ogni round di AES esegue 4 trasformazioni: SubBytes, ShiftRows, MixColumns (tranne l'ultimo round) e AddRoundKey."}, {"q": "Nella parametrizzazione di AES, una word corrisponde a:", "options": ["32 bit", "64 bit", "128 bit", "16 bit"], "answer": 0, "exp": "In AES una word equivale a 4 byte, cioè 32 bit (un blocco da 128 bit corrisponde quindi a 4 word)."}, {"q": "Nella funzione di Byte substitution:", "options": ["Si esegue una permutazione ciclica", "L'operazione si basa su una S-box composta da 64 valori", "L'operazione si basa su una S-box composta da 256 valori", "I primi 4 bit e i secondi 4 bit individuano rispettivamente la colonna e la riga della S-box"], "answer": 2, "exp": "SubBytes sostituisce ogni byte tramite una S-box 16×16 contenente tutti i 256 valori possibili (i primi 4 bit indicano la riga, i secondi 4 la colonna)."}, {"q": "Nella funzione di Shift rows:", "options": ["Si eseguono degli spostamenti circolari a destra", "Si eseguono degli spostamenti circolari a destra e a sinistra", "Si eseguono degli spostamenti circolari a destra di un byte", "Si eseguono degli spostamenti circolari a sinistra ma la prima riga non cambia"], "answer": 3, "exp": "In ShiftRows la riga 0 non viene spostata, mentre le righe 1, 2 e 3 subiscono uno scorrimento circolare a sinistra rispettivamente di 1, 2 e 3 byte."}, {"q": "Nella funzione di Mix columns:", "options": ["Ogni byte generato dipende da tutti e quattro i byte in colonna", "Ogni byte generato dipende da tutti e quattro i byte nella riga", "Ogni colonna è elaborata insieme a quella seguente", "L'output contiene un numero di byte superiori all'input"], "answer": 0, "exp": "MixColumns moltiplica ogni colonna di 4 byte per una matrice fissa 4×4, garantendo la diffusione su tutta la colonna."}, {"q": "Nella funzione di Add round key:", "options": ["Viene eseguita una espansione della chiave", "Si esegue un'operazione di XOR bit a bit tra il testo e la chiave seguita da una permutazione ciclica", "Si esegue un'operazione di XOR bit a bit tra il testo e la chiave", "Si esegue un'operazione di XOR bit a bit tra il testo e la chiave ma la chiave ha lunghezza diversa nelle varie fasi"], "answer": 2, "exp": "AddRoundKey combina i 128 bit dello stato corrente tramite XOR bit a bit con la sottochiave di round da 128 bit."}, {"q": "L'espansione della chiave:", "options": ["Espande la chiave da 4 word a 44 word", "Esegue solo delle operazioni di XOR", "Espande la chiave da 4 word a 16 word", "Espande la chiave da 4 word a 44 word ma non tutte vengono poi adoperate"], "answer": 0, "exp": "In AES-128 (10 round + AddRoundKey iniziale) servono 11 sottochiavi da 4 word ciascuna, per un totale di 44 word (176 byte)."}]}, {"id": 8, "title": "Scheda 8 — Crittografia Multipla (2DES e 3DES)", "questions": [{"q": "La crittografia multipla consiste in:", "options": ["Applicare più volte la stessa chiave", "Applicare più volte l'algoritmo di cifratura ma non di decifratura", "Applicare più volte uno stesso algoritmo", "Applicare in sequenza algoritmi di cifratura diversi"], "answer": 2, "exp": "La crittografia multipla riapplica più volte uno stesso cifrario a blocchi (come DES) con chiavi diverse per estenderne la sicurezza."}, {"q": "Nella cifratura 2DES si ha che:", "options": ["Le due chiavi sono usate in ordine inverso in cifratura e decifratura", "Le due chiavi possono essere usate in qualsiasi ordine in cifratura e decifratura", "Le due chiavi sono usate nello stesso ordine in cifratura e decifratura", "Le due chiavi hanno lunghezza di 112 bit"], "answer": 0, "exp": "In cifratura si calcola C = E(K2, E(K1, P)), mentre in decifratura si inverte l'ordine: P = D(K1, D(K2, C))."}, {"q": "Il vantaggio di usare la cifratura multipla sta:", "options": ["Nell'aumentare la velocità dell'operazione di decifratura", "Nel poter riutilizzare l'algoritmo base estendendone la sicurezza", "Nessun vantaggio", "Nell'aumentare la velocità dell'operazione di cifratura"], "answer": 1, "exp": "Permette di riutilizzare un algoritmo collaudato (e già implementato in hardware/software) aumentandone la lunghezza effettiva della chiave."}, {"q": "Indicare quale relazione implicherebbe la riduzione ad una sola fase nel 2DES:", "options": ["E(K2, E(K1, P)) = E(K1, P)", "E(K2, E(K1, P)) = E(K3, P)", "D(K2, E(K1, P)) = E(K3, P)", "E(K2, E(K1, P)) = C"], "answer": 1, "exp": "Se per ogni coppia (K1, K2) esistesse una chiave equivalente K3 tale che E(K2, E(K1, P)) = E(K3, P), il 2DES si ridurrebbe a un singolo DES."}, {"q": "Indicare quale relazione descrive l'Attacco MitM:", "options": ["E(K1, P) = D(K2, C)", "E(K1, P) = D(K1, C)", "E(K2, P) = D(K2, C)", "E(K1, P) = E(K2, C)"], "answer": 0, "exp": "L'attacco Meet-in-the-Middle sfrutta il valore intermedio X = E(K1, P) = D(K2, C) per ridurre drasticamente la complessità da 2^112 a circa 2^57."}, {"q": "Nell'Attacco MitM si suppone di:", "options": ["Conoscere una coppia (P, C) e una chiave", "Conoscere almeno una chiave", "Conoscere almeno una coppia (P, C)", "Non conoscere niente"], "answer": 2, "exp": "L'attacco MitM è un attacco a testo in chiaro noto: richiede almeno una coppia (P, C), più eventuali altre coppie per eliminare i falsi positivi."}, {"q": "Nell'Attacco MitM si confrontano:", "options": ["Tutti i possibili testi cifrati con K2 a partire da P con i corrispettivi testi decifrati con K1 a partire da C", "Tutti i possibili testi cifrati con K1 a partire da P con i corrispettivi testi decifrati con K1 a partire da C", "Tutti i possibili testi cifrati con K1 a partire da P con i corrispettivi testi decifrati con K2 a partire da C", "Solo due testi cifrati con K2 e K1 a partire da P"], "answer": 2, "exp": "Si memorizzano tutti i valori E(K1, P) e li si confronta con i valori D(K2, C) alla ricerca di corrispondenze intermedie."}, {"q": "Quale delle seguenti affermazioni non è vera:", "options": ["Il 3DES usa un'operazione di decifratura durante la cifratura", "Il 3DES può usare anche due sole chiavi", "Il 3DES applica tre volte il DES", "Il 3DES è vulnerabile all'Attacco MitM"], "answer": 3, "exp": "Il 3DES è stato progettato proprio per resistere all'attacco Meet-in-the-Middle che invece rende vulnerabile il 2DES."}, {"q": "Indicare l'espressione corretta per la cifratura 3DES:", "options": ["C = E(K1, D(K2, E(K1, P)))", "C = E(K1, E(K2, E(K1, P)))", "C = E(K1, D(K2, E(K2, P)))", "C = E(K1, D(K1, E(K1, P)))"], "answer": 0, "exp": "Il 3DES a due chiavi segue lo schema EDE (Encrypt-Decrypt-Encrypt): cifra con K1, decifra con K2 e ricifra con K1."}, {"q": "Quale delle seguenti espressioni identifica la compatibilità tra 3DES e DES:", "options": ["C = E(K1, D(K1, E(K1, P)))", "C = E(K1, E(K1, E(K1, P)))", "C = E(K1, D(K1, E(K1, C)))", "C = E(K1, E(K1, P))"], "answer": 0, "exp": "Ponendo K1 = K2 = K3 nello schema EDE, la seconda operazione annulla la prima: E(K1, D(K1, E(K1, P))) = E(K1, P), cioè un singolo DES."}]}, {"id": 9, "title": "Scheda 9 — Modalità di Cifratura", "questions": [{"q": "Le modalità di funzionamento della cifratura definiscono:", "options": ["La tipologia di algoritmo da usare", "Come vengono eseguite in sequenza le operazioni di cifratura", "Il numero e la dimensione dei blocchi", "La generazione delle chiavi di cifratura"], "answer": 1, "exp": "Le modalità operative (ECB, CBC, CFB, OFB, CTR) stabiliscono come elaborare in sequenza i blocchi di dati con un cifrario a blocchi."}, {"q": "Quale fra le seguenti non è una modalità di cifratura:", "options": ["Cipher Block Chaining", "Electronic Codebook", "Output chaining", "Counter"], "answer": 2, "exp": "Le cinque modalità standard sono ECB, CBC, CFB, OFB (Output Feedback, non Output Chaining) e CTR."}, {"q": "Nella modalità Electronic Codebook non si usa:", "options": ["Sempre la stessa chiave", "Cifratura e decifratura diverse", "Bit di riempimento", "Blocchi di dimensione diversa"], "answer": 3, "exp": "In ECB il messaggio viene diviso in blocchi di dimensione fissa (usando padding sull'ultimo se necessario), mai di dimensione diversa."}, {"q": "Lo svantaggio principale della modalità Electronic Codebook è:", "options": ["La necessità di usare bit di riempimento", "L'uso della stessa chiave", "La semplicità di cifratura", "Lo stesso blocco di testo in chiaro produce lo stesso blocco di testo cifrato"], "answer": 3, "exp": "Poiché ogni blocco è cifrato indipendentemente con la stessa chiave, blocchi identici generano cifrati identici, rivelando schemi ripetitivi."}, {"q": "Nella modalità Cipher Block Chaining come si risolvono i problemi di sicurezza di ECB:", "options": ["Utilizzando un vettore di inizializzazione", "Mettendo in input il testo cifrato al passo precedente", "Cambiando la chiave ad ogni passo", "Rendendo cifratura e decifratura uguali"], "answer": 1, "exp": "In CBC ogni blocco in chiaro viene messo in XOR con il blocco cifrato precedente, facendo sì che blocchi identici producano cifrati diversi."}, {"q": "Nella modalità Cipher Block Chaining quali requisiti ci sono sul vettore di inizializzazione:", "options": ["Deve essere generato dalla chiave", "Deve essere cambiato ad ogni passo", "Deve essere noto al destinatario", "Nessun requisito"], "answer": 2, "exp": "Il vettore di inizializzazione (IV) deve essere noto sia al mittente sia al destinatario per poter decifrare correttamente il primo blocco."}, {"q": "Nella modalità Cipher Feedback cosa viene messo in input alla funzione di crittografia:", "options": ["Un registro a scorrimento di s bit (dimensione segmento) e la chiave K", "Un registro a scorrimento di b bit (dimensione blocco) e la chiave K", "Il testo in chiaro e la chiave K", "Il testo cifrato al passo precedente e la chiave K"], "answer": 1, "exp": "In CFB la funzione di cifratura riceve un registro a scorrimento lungo b bit (inizializzato con l'IV) e la chiave K."}, {"q": "Nella modalità Cipher Feedback il testo in chiaro è in XOR con:", "options": ["Con il vettore di inizializzazione", "Con il testo cifrato al passo precedente", "Con gli s bit più significativi del testo in uscita dalla cifratura", "Con gli s bit meno significativi del testo in uscita dalla cifratura"], "answer": 2, "exp": "In CFB si estraggono gli s bit più significativi dell'output della cifratura e li si mette in XOR con gli s bit del testo in chiaro."}, {"q": "Nella modalità Output Feedback cosa cambia rispetto a Cipher Feedback:", "options": ["Nel registro a scorrimento vengono inseriti b bit che escono dalla cifratura al passo precedente e non quelli che escono dallo XOR con il testo in chiaro", "Nel registro a scorrimento vengono inseriti s bit del testo in chiaro al passo precedente e non quelli che escono dallo XOR con il testo in chiaro", "Nel registro a scorrimento vengono inseriti s bit che escono dalla cifratura al passo precedente e non quelli che escono dallo XOR con il testo in chiaro", "Nel registro a scorrimento vengono inseriti s bit che escono dalla cifratura al passo precedente in XOR con la chiave e non quelli che escono dallo XOR con il testo in chiaro"], "answer": 2, "exp": "In OFB il feedback al registro proviene direttamente dagli s bit prodotti dalla cifratura (prima dello XOR), evitando la propagazione degli errori di trasmissione."}, {"q": "Nella modalità Counter, quale di queste affermazioni è sbagliata:", "options": ["Cifratura e decifratura sono la stessa funzione", "Il valore di ciascun contatore non cambia da blocco a blocco", "Il valore del contatore viene cifrato e messo in XOR con il testo in chiaro", "Non esiste alcuna concatenazione tra i vari passi"], "answer": 1, "exp": "In modalità CTR il contatore deve essere diverso (incrementato) per ogni blocco; altrimenti si riutilizzerebbe lo stesso keystream."}]}, {"id": 10, "title": "Scheda 10 — Crittografia di Canale, End-to-End e KDC", "questions": [{"q": "Nell'uso della crittografia simmetrica in un ambiente distribuito cosa è cruciale definire:", "options": ["Il punto in cui usare la crittografia", "La lunghezza della chiave", "La dimensione del blocco", "La tecnica crittografica"], "answer": 0, "exp": "In un ambiente di rete distribuito è fondamentale scegliere dove collocare i dispositivi di cifratura (crittografia di canale vs end-to-end)."}, {"q": "In cosa differiscono la crittografia di canale e quella end-to-end:", "options": ["Sono la stessa cosa", "Nell'uso della chiave segreta", "Nella crittografia di canale la cifratura viene eseguita tra i terminali finali", "Nella crittografia end-to-end la cifratura viene eseguita tra i terminali finali"], "answer": 3, "exp": "La crittografia end-to-end cifra i dati solo tra i due host terminali, mentre quella di canale cifra ogni singolo collegamento tra nodi adiacenti."}, {"q": "La crittografia di canale:", "options": ["Viene eseguita tra ogni collegamento vulnerabile", "Viene eseguita solo tra alcuni nodi principali di collegamento", "Viene eseguita solo tra i nodi terminali della trasmissione", "Viene eseguita a livelli alti della gerarchia OSI"], "answer": 0, "exp": "Nella link encryption ogni collegamento di comunicazione vulnerabile dispone di dispositivi di cifratura alle sue estremità."}, {"q": "La principale complessità della crittografia di canale riguarda:", "options": ["Non ci sono complessità", "La necessità di un grande numero di dispositivi di crittografia e di chiavi", "La vulnerabilità agli attacchi", "La dimensione del blocco dati"], "answer": 1, "exp": "Proteggere ogni singolo link richiede moltissimi dispositivi crittografici e una complessa distribuzione delle chiavi su tutti i nodi intermedi."}, {"q": "Nella cifratura end-to-end sono protetti:", "options": ["I dati utente sono in chiaro ma il flusso nella rete è protetto", "I dati utente e il loro flusso", "Solo una parte dei dati utente", "I dati utente ma non il loro flusso"], "answer": 3, "exp": "Le intestazioni di pacchetto devono restare in chiaro per consentire l'instradamento, quindi i dati utente sono protetti ma il traffico è esposto all'analisi."}, {"q": "La cifratura end-to-end viene inserita a:", "options": ["I livelli più bassi della gerarchia OSI", "I livelli più alti della gerarchia OSI", "Al livello 'fisico' della gerarchia OSI", "Al livello 'collegamento' della gerarchia OSI"], "answer": 1, "exp": "La cifratura end-to-end opera tipicamente nei livelli superiori dello stack (trasporto o applicazione)."}, {"q": "Quale delle seguenti modalità di distribuzione della chiave segreta non è praticabile:", "options": ["A consegna fisicamente la chiave a B", "Un KDC consegna fisicamente la chiave ad A e B", "A sceglie una chiave e la invia a B", "A e B possiedono già una chiave condivisa e usano quella per scambiarsene una nuova"], "answer": 2, "exp": "Inviare una chiave in chiaro su una rete non sicura espone la chiave a intercettazione; servono canali sicuri o una chiave precedente/KDC."}, {"q": "Nella crittografia end-to-end se ci sono N host che devono scambiarsi dati, quante chiavi sono necessarie:", "options": ["N", "N/2", "[N(N-1)]/2", "N(N-1)"], "answer": 2, "exp": "Ogni coppia di host richiede una chiave distinta: il numero di coppie possibili tra N host è N(N-1)/2."}, {"q": "Nel protocollo di distribuzione delle chiavi, perché l'utente A invia un nonce:", "options": ["Per identificare univocamente quella richiesta", "Per identificarsi", "Non invia un nonce", "Per poi inviarlo all'utente B"], "answer": 0, "exp": "Il nonce (numero usato una sola volta) identifica univocamente la transazione e protegge da attacchi di replay."}, {"q": "Nel protocollo di distribuzione delle chiavi, cosa contiene il messaggio di risposta del KDC all'utente A:", "options": ["La chiave di sessione", "La chiave di sessione, il messaggio inviato da A e il messaggio da inviare a B cifrato con la chiave di B", "La chiave di sessione e il messaggio da inviare a B cifrato con la chiave di B", "Solo il messaggio da inviare a B cifrato con la chiave di A"], "answer": 1, "exp": "Il KDC risponde cifrando con la chiave master di A: la chiave di sessione Ks, la richiesta originale di A (con il nonce) e il ticket per B cifrato con Kb."}]}, {"id": 11, "title": "Scheda 11 — Crittografia Asimmetrica", "questions": [{"q": "La crittografia asimmetrica prevede:", "options": ["L'uso di due chiavi segrete", "L'uso di una chiave segreta", "L'uso di due chiavi di cui una privata", "L'uso di due chiavi pubbliche"], "answer": 2, "exp": "Ogni utente possiede una coppia di chiavi matematicamente correlate: una pubblica (condivisibile) e una privata (segreta)."}, {"q": "La crittografia asimmetrica nasce per risolvere il problema:", "options": ["Della distribuzione delle chiavi e della firma digitale", "Di ridurre i tempi computazionali", "Di aumentare la robustezza", "Di sostituire la crittografia simmetrica"], "answer": 0, "exp": "La crittografia a chiave pubblica risolve due problemi chiave della crittografia simmetrica: la distribuzione delle chiavi e la firma digitale."}, {"q": "Nella crittografia a chiave pubblica è computazionalmente impraticabile:", "options": ["Calcolare il testo in chiaro dal testo cifrato", "Ricavare la chiave privata da quella pubblica", "Calcolare il testo cifrato da quello in chiaro", "Ricavare la chiave pubblica da quella privata"], "answer": 1, "exp": "Un requisito fondamentale è che conoscendo la chiave pubblica e l'algoritmo sia computazionalmente impossibile determinare la chiave privata."}, {"q": "Nel caso di utilizzo della crittografia asimmetrica per la funzione di segretezza:", "options": ["Il mittente usa in cifratura la chiave privata del destinatario", "Il mittente usa in cifratura la sua chiave pubblica", "Il mittente usa in cifratura la chiave pubblica del destinatario", "Il mittente usa in cifratura la sua chiave privata"], "answer": 2, "exp": "Per garantire la segretezza si cifra con la chiave pubblica del destinatario, così solo il destinatario può decifrare con la propria chiave privata."}, {"q": "Nel caso di utilizzo della crittografia asimmetrica per la funzione di segretezza, un eventuale attaccante può riuscire a stimare:", "options": ["La chiave pubblica del destinatario", "Solo il messaggio in chiaro", "Solo la chiave privata del destinatario", "La chiave privata del destinatario e il messaggio in chiaro"], "answer": 3, "exp": "In uno schema di segretezza, l'obiettivo del crittoanalista è stimare la chiave privata del destinatario oppure il testo in chiaro originale."}, {"q": "Nel caso di utilizzo della crittografia asimmetrica per la funzione di autenticazione:", "options": ["Il mittente usa in cifratura la chiave pubblica del destinatario", "Il mittente usa in cifratura la chiave privata del destinatario", "Il mittente usa in cifratura la propria chiave pubblica", "Il mittente usa in cifratura la propria chiave privata"], "answer": 3, "exp": "Per l'autenticazione (firma), il mittente cifra con la propria chiave privata; chiunque può verificare usando la chiave pubblica del mittente."}, {"q": "Nel caso di utilizzo della crittografia asimmetrica per la funzione di autenticazione, un eventuale attaccante può riuscire a stimare:", "options": ["La chiave privata del destinatario", "Il testo in chiaro", "La chiave pubblica del mittente", "La chiave privata del mittente"], "answer": 3, "exp": "Poiché il testo cifrato è decifrabile da chiunque con la chiave pubblica del mittente, l'unico segreto che l'attaccante mira a stimare è la chiave privata del mittente."}, {"q": "Con la crittografia asimmetrica si riesce a garantire autenticazione e segretezza:", "options": ["NO", "Sì sempre", "Sì ma usando entrambe le coppie di chiavi del mittente e del destinatario", "Sì ma scambiandosi le chiavi private"], "answer": 2, "exp": "Si cifra prima con la chiave privata del mittente (autenticazione) e poi con la chiave pubblica del destinatario (segretezza)."}, {"q": "Nella crittografia asimmetrica l'operazione Y=fk(X) deve essere:", "options": ["Facile se X noto", "Difficile da calcolare", "Facile se X e K noti", "Non invertibile"], "answer": 2, "exp": "La funzione unidirezionale con botola (trap-door one-way function) deve essere facile da calcolare quando si conoscono sia X sia la chiave K."}, {"q": "La crittografia asimmetrica è vulnerabile a:", "options": ["Solo ad attacchi ad analisi del traffico", "Non è vulnerabile", "Attacchi a forza bruta", "Solo ad attacchi che stimano la chiave privata"], "answer": 2, "exp": "Come qualsiasi sistema crittografico, anche la crittografia asimmetrica è teoricamente vulnerabile alla forza bruta (da cui ci si difende con chiavi molto lunghe)."}]}, {"id": 12, "title": "Scheda 12 — Algoritmo RSA", "questions": [{"q": "La sicurezza dell'algoritmo RSA sta:", "options": ["Nell'uso di una chiave pubblica", "Nella segretezza delle due chiavi", "Nella difficoltà dell'operazione di fattorizzazione di grandi numeri", "Nella difficoltà dell'operazione di fattorizzazione"], "answer": 2, "exp": "La robustezza di RSA poggia sull'impraticabilità computazionale di fattorizzare n = p × q quando p e q sono numeri primi molto grandi."}, {"q": "In RSA il valore n=p*q è:", "options": ["Pubblico e scelto dall'utente", "Privato e scelto dall'utente", "Pubblico e calcolato dall'utente", "Privato e calcolato dall'utente"], "answer": 2, "exp": "L'utente sceglie i numeri primi segreti p e q, quindi calcola n = p × q e lo rende pubblico come modulo delle chiavi."}, {"q": "In RSA, a quanto equivale φ(n):", "options": ["p*q", "(p-1)*(q-1)", "p*(q-1)", "(p+1)*(q+1)"], "answer": 1, "exp": "Per due numeri primi p e q, la funzione toziente di Eulero vale φ(n) = (p - 1)(q - 1)."}, {"q": "In RSA, qual è il legame tra φ(n) e il valore e:", "options": ["MCD(φ(n), e) = 1", "Nessun legame", "φ(n) * e = 1", "φ(n) < e"], "answer": 0, "exp": "L'esponente pubblico e deve essere coprimo con φ(n), cioè MCD(φ(n), e) = 1, affinché esista l'inverso moltiplicativo d."}, {"q": "In RSA, qual è il legame tra il valore d e il valore e:", "options": ["e > d", "e*d = 1 mod(φ(n))", "e*d = 1 mod(n)", "e*d = 1"], "answer": 1, "exp": "L'esponente privato d è l'inverso moltiplicativo di e modulo φ(n): e × d ≡ 1 (mod φ(n))."}, {"q": "Quale operazione esegue il destinatario del messaggio cifrato C:", "options": ["C^d mod n = M", "C^e mod n = M", "C^e mod(φ(n)) = M", "(C*d) mod n = M"], "answer": 0, "exp": "Il destinatario decifra il messaggio C elevandolo al proprio esponente privato d modulo n: M = C^d mod n."}, {"q": "Quale proprietà dell'aritmetica modulare si usa in RSA nella cifratura/decifratura:", "options": ["[(a mod n)*(b mod n)] mod n = 1 mod n", "[(a mod n)*(b mod n)] mod n = (a*b) mod n", "[(a mod n)*(b mod n)] mod n = n mod n", "[(a mod n)*(b mod n)] mod n = ab"], "answer": 1, "exp": "La proprietà moltiplicativa dell'aritmetica modulare permette di calcolare efficientemente le potenze modulari senza generare numeri intermedi enormi."}, {"q": "In RSA, cosa permette di fare l'algoritmo di Miller-Rabin:", "options": ["Non serve", "Determinare φ(n)", "Determinare n", "Determinare i numeri primi p e q"], "answer": 3, "exp": "Miller-Rabin è un test probabilistico di primalità impiegato per verificare e generare i grandi numeri primi p e q."}, {"q": "Quali operazioni complesse deve effettuare un utente in RSA:", "options": ["La scelta dei numeri primi p e q", "La scelta dei numeri primi n e q", "La scelta dei numeri primi n e p", "Nessuna operazione complessa"], "answer": 0, "exp": "La fase più delicata nella generazione delle chiavi RSA è individuare due numeri primi p e q casuali e sufficientemente grandi."}, {"q": "In RSA, cosa permette di fare l'algoritmo di Euclide esteso:", "options": ["Selezionare e o d e calcolare l'altro valore", "Selezionare n o d e calcolare l'altro valore", "Calcolare MCD(φ(n), e)", "Calcolare MCD(d, e)"], "answer": 0, "exp": "L'algoritmo di Euclide esteso permette di calcolare l'inverso moltiplicativo modulo φ(n), ricavando d da e (o viceversa)."}]}, {"id": 13, "title": "Scheda 13 — Distribuzione Chiavi e Diffie-Hellman", "questions": [{"q": "Uno dei principali usi della crittografia asimmetrica è:", "options": ["La cifratura di messaggi", "La distribuzione di certificati", "La distribuzione delle chiavi pubbliche", "La distribuzione delle chiavi segrete"], "answer": 3, "exp": "Essendo più lenta della crittografia simmetrica, la crittografia asimmetrica è usata principalmente per scambiare in modo sicuro le chiavi segrete di sessione."}, {"q": "La distribuzione delle chiavi pubbliche non avviene:", "options": ["Mediante certificati", "Mediante la crittografia simmetrica", "Mediante un'autorità di distribuzione", "Attraverso l'inserimento in un elenco pubblico"], "answer": 1, "exp": "Le chiavi pubbliche si distribuiscono con annunci pubblici, elenchi pubblici, autorità di chiave pubblica o certificati, non con crittografia simmetrica."}, {"q": "Nella distribuzione delle chiavi pubbliche, quale vantaggio dà usare i certificati rispetto al caso di adottare un'autorità di distribuzione:", "options": ["Evita interazioni continue con l'autorità di distribuzione", "Nessun vantaggio", "Evita di doversi scambiare le chiavi pubbliche", "Non ci sono autorità di garanzia"], "answer": 0, "exp": "I certificati firmati da una CA permettono agli utenti di scambiarsi le chiavi pubbliche direttamente senza dover interrogare ogni volta l'autorità centrale."}, {"q": "Nella distribuzione delle chiavi segrete, si usa la crittografia asimmetrica perché:", "options": ["Poi si può usare la crittografia simmetrica che è più veloce", "Non è vero, si fa l'opposto", "Poi si può usare la crittografia simmetrica che è più sicura", "Non ci sono altri modi per scambiarsi le chiavi segrete"], "answer": 0, "exp": "Si sfrutta la crittografia asimmetrica per accordarsi su una chiave di sessione, e poi si cifrano i dati veri e propri con la ben più veloce crittografia simmetrica."}, {"q": "Nella distribuzione semplice della chiave segreta fra due utenti A e B, cosa invia l'utente A all'utente B per iniziare il dialogo:", "options": ["La sua chiave privata e il suo identificativo", "La sua chiave pubblica", "La sua chiave pubblica e il suo identificativo", "La sua chiave pubblica e la chiave segreta di sessione da lui generata"], "answer": 2, "exp": "A avvia il protocollo inviando a B la propria chiave pubblica PUa e il proprio identificativo IDa."}, {"q": "Nella distribuzione semplice della chiave segreta fra due utenti A e B, cosa invia l'utente B all'utente A in risposta al primo invio dell'utente A:", "options": ["La chiave segreta di sessione da lui (utente B) generata", "La chiave segreta di sessione da lui (utente B) generata, cifrata con la sua chiave privata", "La chiave segreta di sessione da lui (utente B) generata, cifrata con la chiave pubblica dell'utente A", "La chiave segreta di sessione da lui (utente B) generata, cifrata con la sua chiave pubblica"], "answer": 2, "exp": "B genera una chiave segreta di sessione Ks e la invia cifrata con la chiave pubblica di A, in modo che solo A possa decifrarla."}, {"q": "Lo scambio di chiavi Diffie-Hellman è reso sicuro da:", "options": ["L'uso di una chiave molto lunga", "L'uso della crittografia pubblica", "La difficoltà nel calcolo dei logaritmi discreti", "La difficoltà nel calcolo di esponenziali"], "answer": 2, "exp": "Calcolare l'esponenziale modulare è facile, ma risalire all'esponente segreto (problema del logaritmo discreto) è computazionalmente intrattabile."}, {"q": "Nello scambio di chiavi Diffie-Hellman, i valori q e a sono:", "options": ["Primi fra loro", "Il valore q è un numero primo e a è un valore intero", "Due valori primi", "Il valore q è un numero primo e a è un valore casuale"], "answer": 1, "exp": "In Diffie-Hellman, q è un numero primo e a è un intero minore di q che sia radice primitiva di q."}, {"q": "Nello scambio di chiavi Diffie-Hellman, i valori q e a sono:", "options": ["Entrambi pubblici", "Solo uno dei due è pubblico", "Il valore q è pubblico ma a è privato", "Entrambi privati"], "answer": 0, "exp": "I parametri di dominio q e a sono pubblici e condivisi tra i partecipanti prima dello scambio."}, {"q": "Nello scambio di chiavi Diffie-Hellman, con un attacco a forza bruta l'attaccante dovrebbe calcolare Ya = a^(Xa) mod q conoscendo:", "options": ["Ya", "Ya, il valore a e il valore q", "Ya e il valore q", "Ya, Xa e il valore q"], "answer": 1, "exp": "L'attaccante conosce i parametri pubblici a, q e la chiave pubblica intercettata Ya, e cerca di ricavare il segreto Xa."}]}, {"id": 14, "title": "Scheda 14 — Autenticazione, Firma, MAC e Hash", "questions": [{"q": "La firma digitale per l'autenticazione soddisfa il requisito:", "options": ["Ripudio del destinatario", "Ripudio del mittente", "Segretezza", "Ripudio mittente e destinatario"], "answer": 1, "exp": "La firma digitale impedisce il ripudio del mittente (non ripudiabilità), oltre a garantire autenticità e integrità."}, {"q": "La crittografia simmetrica può garantire:", "options": ["La firma digitale", "Segretezza e autenticazione", "Non ripudiabilità", "Da sola non dà garanzia"], "answer": 1, "exp": "La crittografia simmetrica garantisce segretezza e autenticazione tra le due parti, ma non la firma digitale né la non ripudiabilità."}, {"q": "La crittografia asimmetrica che usa in cifratura la chiave pubblica del destinatario può garantire:", "options": ["Autenticazione e segretezza", "Segretezza ma non autenticazione", "Autenticazione ma non segretezza", "Né autenticazione né segretezza"], "answer": 1, "exp": "Chiunque conosce la chiave pubblica del destinatario può cifrare, quindi non c'è autenticazione del mittente, ma solo segretezza."}, {"q": "La crittografia asimmetrica che usa in cifratura la chiave privata del mittente può garantire:", "options": ["Autenticazione e segretezza", "Segretezza ma non autenticazione", "Autenticazione ma non segretezza", "Né autenticazione né segretezza"], "answer": 2, "exp": "Chiunque può decifrare con la chiave pubblica del mittente (nessuna segretezza), ma solo il mittente può averlo creato (autenticazione e firma)."}, {"q": "Per garantire segretezza, autenticazione e firma, in cifratura asimmetrica si devono usare:", "options": ["La chiave privata del mittente e poi la chiave pubblica del destinatario", "La chiave privata del destinatario e poi la chiave pubblica del mittente", "La chiave pubblica del destinatario e poi la chiave pubblica del mittente", "La chiave pubblica del destinatario e poi la chiave privata del mittente"], "answer": 0, "exp": "Si firma prima con la chiave privata del mittente (autenticazione/firma) e poi si cifra il tutto con la chiave pubblica del destinatario (segretezza)."}, {"q": "Il codice MAC garantisce:", "options": ["La segretezza", "La firma", "L'autenticazione", "L'autenticazione e la segretezza"], "answer": 2, "exp": "Il MAC (Message Authentication Code) fornisce autenticazione e integrità del messaggio tramite una chiave segreta condivisa, ma non segretezza."}, {"q": "Il codice MAC per garantire la segretezza ha bisogno di:", "options": ["Cifratura a chiave pubblica", "Due chiavi distinte", "Due chiavi uguali", "Non può garantire segretezza"], "answer": 1, "exp": "Per ottenere sia autenticazione sia segretezza si usano due chiavi distinte: una per generare il MAC e una per cifrare il messaggio."}, {"q": "Qual è la differenza sostanziale fra un codice MAC e una funzione hash:", "options": ["Non c'è differenza", "La funzione hash non dipende da una chiave", "Il codice MAC non dipende da una chiave", "La funzione hash è invertibile"], "answer": 1, "exp": "Il MAC richiede una chiave segreta condivisa insieme al messaggio, mentre una funzione hash opera solo sul messaggio senza alcuna chiave."}, {"q": "La funzione hash, integrata con la cifratura simmetrica, riesce a garantire:", "options": ["La firma digitale", "Solo l'autenticazione", "Solo la segretezza", "L'autenticazione e la segretezza"], "answer": 3, "exp": "Cifrando simmetricamente il messaggio insieme al suo hash (o usando HMAC + cifratura) si ottengono sia segretezza sia autenticazione."}, {"q": "Con la sola funzione hash si riesce a garantire:", "options": ["La segretezza", "La firma digitale", "L'autenticazione ma le due parti devono condividere un valore segreto", "La segretezza ma le due parti devono condividere un valore segreto"], "answer": 2, "exp": "Calcolando H(M || S) dove S è un valore segreto condiviso tra mittente e destinatario, si può ottenere l'autenticazione usando solo una funzione hash."}]}, {"id": 15, "title": "Scheda 15 — MAC, Hash e Paradosso del Compleanno", "questions": [{"q": "Un codice MAC è caratterizzato da una funzione del tipo:", "options": ["MAC = C(M)", "MAC = C(K || M)", "MAC = C(K, M)", "MAC = C(K, XOR(K, M))"], "answer": 2, "exp": "Un MAC è una funzione crittografica C(K, M) che accetta in ingresso una chiave segreta K e un messaggio M di lunghezza arbitraria."}, {"q": "La funzione usata per il codice MAC è:", "options": ["Due-a-uno", "Uno-a-uno", "Molti-a-uno", "Uno-a-molti"], "answer": 2, "exp": "Poiché mappa messaggi di lunghezza arbitraria in tag di lunghezza fissa, la funzione MAC è molti-a-uno (più messaggi possono avere lo stesso tag)."}, {"q": "Supponiamo di avere un codice MAC con una chiave lunga k=64 bit e un checksum lungo n=16 bit, quante coppie messaggio-checksum dovrebbe conoscere in media un attaccante per riuscire a individuare la chiave con un attacco a forza bruta:", "options": ["64", "4", "16", "256"], "answer": 1, "exp": "Ogni coppia riduce lo spazio delle chiavi candidate di un fattore 2^16: con k/n = 64/16 = 4 coppie si isola in media la singola chiave corretta."}, {"q": "Nel caso di MAC basato su crittografia DES e CBC, il checksum di uscita è costituito da:", "options": ["L'output della cifratura DES applicata allo XOR fra l'ultimo blocco del messaggio e la cifratura DES al penultimo passo", "L'operazione di XOR fra l'output della cifratura DES dell'ultimo blocco del messaggio e il blocco precedente", "L'operazione di XOR fra l'output della cifratura DES dell'ultimo blocco del messaggio e la chiave", "L'operazione di XOR fra l'output della cifratura DES di tutti blocchi del messaggio"], "answer": 0, "exp": "Nel CBC-MAC il tag finale è l'ultimo blocco cifrato: ON = E(K, DN ⊕ ON-1)."}, {"q": "Quale dei seguenti non è un requisito dei codici MAC:", "options": ["Deve essere computazionalmente impossibile che, dato il messaggio M e C(K,M), trovare un messaggio M' con C(K,M') = C(K,M)", "Indicato con n il numero di bit di un codice MAC, la probabilità di collisione deve essere 1/2^n", "Indicato con n il numero di bit di un codice MAC, la probabilità di collisione deve essere 1/n", "Dati due messaggi M e M' deve essere improbabile che C(K,M) = C(K,M')"], "answer": 2, "exp": "Con n bit esistono 2^n possibili codici MAC, quindi la probabilità di collisione casuale deve essere 1/2^n, non 1/n."}, {"q": "Quale delle seguenti espressioni non rappresenta una funzione hash:", "options": ["H(x) = h", "G(k) = m", "G(k, M) = h", "G(h) = k"], "answer": 2, "exp": "Le funzioni hash classiche prendono un singolo argomento (il messaggio), mentre G(k, M) = h dipende anche da una chiave k (è un MAC)."}, {"q": "Nel caso di funzione hash basata sullo XOR di 4 blocchi di messaggio, ciascuno da 3 bit, si ha che:", "options": ["L'hash è costituito da 3 bit", "L'hash è costituito da 4 bit", "L'hash è costituito da 12 bit", "L'hash è costituito da 7 bit"], "answer": 0, "exp": "Lo XOR bit a bit tra blocchi della stessa lunghezza produce un risultato della medesima dimensione del singolo blocco (3 bit)."}, {"q": "Nel caso di funzione hash basata sullo XOR di blocchi di messaggio da 3 bit ciascuno, se un attaccante ha intercettato un hash H=010 quale dei seguenti falsi messaggi M' (da due blocchi) può inviare affinché M' sia accettato come valido rispetto a tale hash H:", "options": ["M = [111; 000]", "M = [111; 110]", "M = [111; 101]", "M = [101; 001]"], "answer": 2, "exp": "Calcolando lo XOR bit a bit: 111 ⊕ 101 = 010, che coincide esattamente con l'hash intercettato H = 010."}, {"q": "Nel caso di 'attacco a compleanno' nei confronti di un codice hash a 48 bit, l'attaccante deve generare un numero di messaggi fraudolenti F pari a:", "options": ["F = 2^96", "F = 2^16", "F = 2^24", "F = 2^48"], "answer": 2, "exp": "Per il paradosso del compleanno, per trovare una collisione su un hash da m bit bastano circa 2^(m/2) tentativi: 2^(48/2) = 2^24."}, {"q": "Il 'paradosso del compleanno' stabilisce che:", "options": ["Esiste una probabilità del 50% che in un gruppo di circa 23 persone ve ne siano due coetanee", "Esiste una probabilità del 50% che in un gruppo di circa 23 persone ve ne siano due nate lo stesso giorno", "Esiste una probabilità del 50% che in un gruppo di circa 50 persone ve ne siano due nate lo stesso giorno", "Esiste una probabilità del 23% che in un gruppo di circa 50 persone ve ne siano due nate lo stesso giorno"], "answer": 1, "exp": "Bastano solo 23 persone perché la probabilità che almeno due condividano il giorno del compleanno superi il 50%."}]}, {"id": 16, "title": "Scheda 16 — Algoritmo SHA-512", "questions": [{"q": "La struttura di base di una funzione hash come SHA-512 è costituita da:", "options": ["L'applicazione ripetuta in cascata di diverse funzioni di compressione", "L'applicazione ripetuta in cascata di una stessa funzione di compressione", "L'applicazione ripetuta in parallelo di una stessa funzione di compressione", "L'applicazione di una stessa funzione di compressione"], "answer": 1, "exp": "SHA-512 (costruzione Merkle-Damgård) applica ripetutamente in cascata la stessa funzione di compressione F sui blocchi da 1024 bit."}, {"q": "Negli algoritmi hash di tipologia SHA, il numero delle fasi è dell'ordine di:", "options": ["circa 10", "circa 20", "circa 100", "circa 1000"], "answer": 2, "exp": "SHA-1 e SHA-512 eseguono 80 round, SHA-256 ne esegue 64: il numero di fasi è quindi dell'ordine delle centinaia (circa 100)."}, {"q": "Negli algoritmi hash di tipologia SHA, esiste un limite sulla lunghezza del messaggio in ingresso:", "options": ["No non esiste", "Sì, devono essere multipli di 1024", "Sì, devono essere multipli di 512", "Sì, devono essere minori di 2^64 o 2^128 dipende dalle versioni"], "answer": 3, "exp": "SHA-1 e SHA-256 accettano messaggi lunghi meno di 2^64 bit, mentre SHA-384 e SHA-512 fino a 2^128 bit."}, {"q": "L'algoritmo SHA-512 prende in input:", "options": ["Blocchi di messaggio di 1024 bit", "Blocchi di messaggio di 512 bit", "Blocchi di messaggio di 256 bit", "Blocchi di messaggio di dimensione variabile"], "answer": 0, "exp": "SHA-512 suddivide il messaggio (dopo il padding) in blocchi di input da 1024 bit e produce un digest finale di 512 bit."}, {"q": "L'algoritmo SHA-512 prevede di usare dei bit di riempimento per adattare:", "options": ["La lunghezza del messaggio ad un numero di blocchi multiplo di 512", "La lunghezza del messaggio ad un numero di blocchi multiplo di 1024", "Il numero di blocchi da elaborare", "La lunghezza del digest di output"], "answer": 1, "exp": "Il padding (un bit 1, zeri e la lunghezza originale su 128 bit) porta il messaggio a una lunghezza multipla di 1024 bit."}, {"q": "L'algoritmo SHA-512 utilizza un buffer a 8 registri che serve per:", "options": ["Appoggiare l'elaborazione di ogni fase", "Solo per l'inizializzazione", "Memorizzare le costanti", "Il digest di uscita"], "answer": 0, "exp": "Gli 8 registri da 64 bit (a..h, totale 512 bit) mantengono e aggiornano i risultati intermedi durante ciascuno degli 80 round."}, {"q": "Nell'algoritmo SHA-512 il digest di uscita è ottenuto:", "options": ["Dopo aver eseguito l'elaborazione del modulo F ed effettuato la somma con l'output allo stadio precedente, per tutti gli N blocchi del messaggio", "Dopo aver calcolato le 80 fasi", "Dopo aver eseguito l'elaborazione del modulo F", "Dopo aver eseguito l'elaborazione del modulo F ed effettuato la somma con l'input allo stadio precedente, per tutti gli N blocchi del messaggio"], "answer": 0, "exp": "Per ciascuno degli N blocchi, l'uscita degli 80 round del modulo F viene sommata modulo 2^64 con lo stato precedente; al termine dell'N-esimo blocco si ottiene il digest."}, {"q": "Nell'algoritmo SHA-512, le 80 word sono generate a partire da:", "options": ["Sono fissate", "Dal messaggio", "Da un blocco del messaggio", "Dal digest del blocco precedente"], "answer": 2, "exp": "Ogni blocco da 1024 bit è diviso in 16 word da 64 bit, dalle quali vengono ricavate le restanti 64 word per un totale di 80 word."}, {"q": "Quale affermazione sulle funzioni di fase interne al modulo F è falsa:", "options": ["Sono in numero di 80", "Prendono in input il buffer dei registri", "Producono in output il buffer dei registri", "Prendono in input il buffer dei registri, la word di fase e la costante di fase"], "answer": 1, "exp": "È incompleta/falsa perché ogni fase non prende in input solo il buffer dei registri, ma anche la word Wt e la costante di fase Kt."}, {"q": "Le funzioni di fase interne al modulo F eseguono sostanzialmente:", "options": ["Operazioni logiche", "Operazioni AND e XOR", "Permutazioni", "Operazioni logiche, shift e somme modulari"], "answer": 3, "exp": "Ogni round di SHA-512 combina operazioni logiche (AND, XOR, NOT), shift/rotazioni circolari e somme modulo 2^64."}]}, {"id": 17, "title": "Scheda 17 — HMAC e CMAC", "questions": [{"q": "L'algoritmo HMAC è:", "options": ["Un algoritmo MAC basato su una funzione hash", "Un algoritmo hash basato su una funzione di crittografia", "Un algoritmo MAC basato su una funzione di crittografia", "Un algoritmo MAC non basato su una funzione hash"], "answer": 0, "exp": "HMAC (Hash-based Message Authentication Code) costruisce un codice di autenticazione MAC sfruttando una funzione hash crittografica (es. SHA-256)."}, {"q": "Quali di queste affermazioni è vera per l'algoritmo HMAC:", "options": ["Non è utilizzato per la sicurezza IP", "La sicurezza di HMAC dipende direttamente dalla sicurezza della funzione di hash", "La sicurezza di HMAC non dipende direttamente dalla sicurezza della funzione di hash", "La struttura di HMAC degrada le performance delle funzioni hash utilizzate"], "answer": 1, "exp": "HMAC è ampiamente usato (anche in IPSec e TLS) e la sua robustezza deriva direttamente dalle proprietà crittografiche della funzione hash sottostante."}, {"q": "Nell'algoritmo HMAC, i valori ipad e opad servono per:", "options": ["Invertire lo stato dei bit della chiave", "Invertire lo stato di metà dei bit della chiave", "Mettere a 1 lo stato dei bit della chiave", "Mettere a 0 lo stato dei bit della chiave"], "answer": 1, "exp": "I byte ipad (0x36 = 00110110) e opad (0x5C = 01011100) contengono quattro 1 e quattro 0, quindi lo XOR inverte esattamente metà dei bit della chiave."}, {"q": "Nell'algoritmo HMAC, la funzione di hash viene utilizzata:", "options": ["1 volta", "2 volte con vettore di inizializzazione uguale", "2 volte con vettore di inizializzazione diverso", "3 volte"], "answer": 2, "exp": "La funzione hash viene applicata due volte: una prima volta con la chiave combinata con ipad e una seconda volta con la chiave combinata con opad."}, {"q": "Nell'algoritmo HMAC, la chiave K+ viene ricavata a partire dalla chiave K:", "options": ["Attraverso un'operazione di riempimento a sinistra con una serie di 0 fino ad avere lunghezza uguale a quello del blocco", "Attraverso un'operazione di riempimento a sinistra con una serie di 1 fino ad avere lunghezza uguale a quello del blocco", "Attraverso un'operazione di troncamento pari alla lunghezza del blocco", "Attraverso un'operazione di XOR con il valore ipad oppure opad"], "answer": 0, "exp": "La chiave K viene portata alla lunghezza del blocco b della funzione hash mediante riempimento con bit 0 (se più lunga di b, viene prima sottoposta ad hash)."}, {"q": "Nell'algoritmo HMAC, la chiave K+ viene usata:", "options": ["Direttamente come input per la funzione di hash", "Non viene usata", "Come input per lo XOR con il messaggio", "Integrata nel messaggio come input per la funzione di hash"], "answer": 3, "exp": "K+ (dopo lo XOR con ipad/opad) viene concatenata al messaggio (e poi al primo digest) per fungere da input alla funzione di hash."}, {"q": "Nell'algoritmo HMAC, l'uscita del primo hash viene:", "options": ["Non viene estesa", "Estesa da n (lunghezza del digest) a b bit (lunghezza del blocco)", "Troncata da n (lunghezza del digest) a b bit (lunghezza del blocco)", "Estesa da n (lunghezza del digest) a 1024 bit"], "answer": 1, "exp": "Nello schema didattico (Stallings) il digest del primo hash da n bit viene esteso a b bit aggiungendo zeri prima di essere concatenato a (K+ ⊕ opad) per il secondo hash."}, {"q": "Nell'algoritmo HMAC, l'input del primo hash è costituito da:", "options": ["L blocchi", "(L-1) blocchi", "(L+1) blocchi", "(L+b) blocchi"], "answer": 2, "exp": "È formato da 1 blocco per (K+ ⊕ ipad) seguito dagli L blocchi del messaggio, per un totale di (L + 1) blocchi."}, {"q": "I codici MAC basati su algoritmi di crittografia e cifratura a blocchi possono superare le loro debolezze in termini di sicurezza tramite:", "options": ["Aumentando il numero di crittografie effettuate", "L'introduzione di una doppia chiave generata a partire da una singola", "L'introduzione di due chiavi diverse", "Cambiando algoritmo crittografico"], "answer": 1, "exp": "Schemi come CMAC risolvono le vulnerabilità del CBC-MAC derivando due sottochiavi (K1 e K2) a partire da un'unica chiave segreta."}, {"q": "L'algoritmo CMAC usa come cifratura:", "options": ["DES e AES", "DES o AES", "Solo DES", "RSA"], "answer": 1, "exp": "CMAC (Cipher-based MAC) è standardizzato per operare con cifrari a blocchi simmetrici come 3DES (DES) oppure AES."}]}, {"id": 18, "title": "Scheda 18 — Firma Digitale", "questions": [{"q": "Perché è necessaria la firma digitale:", "options": ["Per proteggere il mittente", "Per proteggere il destinatario", "Per proteggere la trasmissione di un messaggio", "Per proteggere il mittente e il destinatario"], "answer": 3, "exp": "A differenza dell'autenticazione simmetrica, la firma digitale protegge entrambe le parti in caso di controversia (impedisce falsificazioni del destinatario e ripudio del mittente)."}, {"q": "Quali dei seguenti non è un requisito per la firma digitale:", "options": ["Deve essere indipendente dal messaggio", "Deve essere verificabile da terzi", "Deve essere specifica del mittente", "Deve essere possibile conservare una copia della firma digitale"], "answer": 0, "exp": "La firma digitale deve dipendere strettamente dal messaggio firmato, altrimenti potrebbe essere copiata e allegata a un altro documento."}, {"q": "Nella firma digitale diretta gli attori in gioco sono:", "options": ["Il mittente e il destinatario", "Il mittente", "Il destinatario", "Una terza parte e il mittente"], "answer": 0, "exp": "La firma digitale diretta coinvolge esclusivamente il mittente (che firma) e il destinatario (che verifica), senza arbitri intermedi."}, {"q": "La firma digitale diretta può essere realizzata:", "options": ["Solo con la cifratura a chiave pubblica", "Solo con la cifratura simmetrica", "Con la cifratura simmetrica o asimmetrica", "Con la cifratura simmetrica ma con doppia chiave"], "answer": 0, "exp": "La firma diretta richiede la crittografia asimmetrica: solo così il mittente è l'unico a poter firmare (con la propria chiave privata)."}, {"q": "Nella firma digitale diretta è possibile usare solo una coppia di chiavi pubblica/privata:", "options": ["No, non è possibile", "Sì, usando la coppia del destinatario", "Sì, usando la coppia del mittente e garantendo la segretezza", "Sì, usando la coppia del mittente ma senza garantire la segretezza"], "answer": 3, "exp": "Usando solo la coppia del mittente (cifra con privata, verifica con pubblica) si garantiscono autenticazione e firma, ma non la segretezza."}, {"q": "Nella firma digitale diretta, il punto debole è costituito da:", "options": ["La mancanza di una terza parte garante", "Gestione della chiave del mittente", "Non c'è un punto debole", "Dal fatto che non c'è segretezza nella trasmissione"], "answer": 1, "exp": "La sicurezza della firma diretta dipende interamente dalla custodia della chiave privata del mittente (che potrebbe anche sostenere falsamente che gli sia stata rubata)."}, {"q": "La firma digitale arbitrata garantisce:", "options": ["Un'altra modalità di firma digitale", "Una modalità di firma digitale più sicura di quella diretta", "Una modalità di firma digitale meno sicura di quella diretta", "Una modalità di firma digitale in cui può essere presente un arbitro"], "answer": 1, "exp": "L'introduzione di un arbitro fidato che verifica, autentica e data i messaggi risolve i problemi di ripudio e furto di chiave della firma diretta."}, {"q": "Nella firma digitale arbitrata con chiave simmetrica si ha che:", "options": ["Il mittente e il destinatario condividono la stessa chiave", "Il mittente e il destinatario condividono la stessa chiave e ciascuno di loro una chiave diversa con l'arbitro", "Il mittente e il destinatario condividono la stessa chiave e ciascuno di loro una chiave uguale con l'arbitro", "Il mittente e il destinatario condividono una chiave diversa con l'arbitro"], "answer": 3, "exp": "Nello schema base con chiave simmetrica, il mittente condivide una chiave segreta con l'arbitro e il destinatario condivide un'altra chiave diversa con l'arbitro."}, {"q": "Nella firma digitale arbitrata con chiave simmetrica si ha che:", "options": ["L'arbitro legge il messaggio", "L'arbitro invia al mittente la chiave di sessione", "L'arbitro non legge il messaggio", "L'arbitro invia al destinatario la chiave di sessione"], "answer": 0, "exp": "Nello schema base con cifratura simmetrica, l'arbitro decifra il messaggio ricevuto dal mittente per verificarne l'integrità prima di inoltrarlo al destinatario."}, {"q": "Nella firma digitale arbitrata con chiave simmetrica si ha che:", "options": ["L'arbitro aggiunge un timestamp alla firma del mittente", "L'arbitro aggiunge la sua firma alla firma del mittente", "L'arbitro aggiunge il suo identificativo alla firma del mittente", "L'arbitro invia una chiave di sessione al mittente e al destinatario"], "answer": 0, "exp": "L'arbitro allega una marca temporale (timestamp) al messaggio verificato per certificarne la data e l'ora, impedendo contestazioni future."}]}, {"id": 19, "title": "Scheda 19 — IPSec (Architettura e AH)", "questions": [{"q": "Il protocollo IPSec consente di:", "options": ["Bloccare tutti gli attacchi", "Impedire il monitoraggio non autorizzato del traffico", "Impedire l'accesso da remoto su una rete aziendale", "Impedire il trasferimento di file da remoto su una rete aziendale"], "answer": 1, "exp": "IPSec fornisce sicurezza a livello IP proteggendo le comunicazioni da intercettazioni e monitoraggio non autorizzato (es. per VPN)."}, {"q": "Mediante il protocollo IPSec si può:", "options": ["Crittografare e/o autenticare il traffico a livello IP", "Distribuire chiavi crittografiche", "Firmare documenti", "Crittografare e/o autenticare il traffico a livello applicazione"], "answer": 0, "exp": "IPSec opera a livello di rete (livello IP) offrendo servizi di cifratura e/o autenticazione trasparenti per tutte le applicazioni superiori."}, {"q": "Il protocollo IPSec si basa sull'uso di extension header che:", "options": ["Modificano l'intestazione IP", "Precedono l'intestazione IP", "Seguono l'intestazione IP", "Cancellano l'intestazione IP"], "answer": 2, "exp": "Gli header di estensione IPSec (AH o ESP) vengono inseriti immediatamente dopo l'intestazione IP."}, {"q": "In IPSec, gli extension header possono identificare i protocolli:", "options": ["AH o ESP", "Solo AH", "Solo ESP", "Non identificano nessun protocollo"], "answer": 0, "exp": "I due protocolli di sicurezza principali di IPSec sono AH (Authentication Header) ed ESP (Encapsulating Security Payload)."}, {"q": "In IPSec, quale dei seguenti protocolli fornisce crittografia e autenticazione combinata:", "options": ["Authentication Header", "Encapsulated Security Payload", "Encapsulated Security Payload e Authentication Header", "Nessun protocollo"], "answer": 1, "exp": "ESP (Encapsulating Security Payload) fornisce la cifratura (segretezza) e può includere anche l'autenticazione combinata."}, {"q": "In IPSec, quale dei protocolli garantisce un set completo di servizi di sicurezza:", "options": ["AH", "ESP", "ESP con l'opzione di autenticazione", "Nessuno dei protocolli"], "answer": 2, "exp": "ESP con autenticazione attiva fornisce segretezza, integrità, autenticazione dell'origine e protezione anti-replay."}, {"q": "In IPSec per Associazione di Sicurezza si intende:", "options": ["Una relazione bidirezionale fra un mittente e un destinatario riguardante i servizi di sicurezza", "Una relazione monodirezionale fra un mittente e un destinatario riguardante i servizi di sicurezza", "Un servizio di sicurezza", "Una relazione monodirezionale fra un mittente e un destinatario per lo scambio delle chiavi di cifratura"], "answer": 1, "exp": "Una Security Association (SA) è una relazione unidirezionale che definisce i parametri di sicurezza; per una comunicazione bidirezionale servono due SA."}, {"q": "In IPSec, nella modalità tunnel, si fornisce protezione a:", "options": ["L'intestazione IP", "Il payload IP", "L'intero pacchetto IP", "Ad alcune parti dell'intestazione"], "answer": 2, "exp": "In modalità tunnel l'intero pacchetto IP originale (header + payload) viene protetto e incapsulato all'interno di un nuovo pacchetto IP."}, {"q": "In IPSec, il campo Sequence Number nell'Authentication Header serve a:", "options": ["Inserire un valore casuale", "Soltanto a numerare i pacchetti IP", "Impedire attacchi replay", "A tenere conto dei pacchetti IP passati"], "answer": 2, "exp": "Il contatore progressivo Sequence Number consente al destinatario di rilevare e scartare pacchetti duplicati o ritrasmessi (anti-replay)."}, {"q": "In IPSec, nel protocollo AH, la finestra anti-replay consente di:", "options": ["Scartare i pacchetti non validi", "Scartare i pacchetti con valore a sinistra della finestra anche se validi", "Scartare i pacchetti con valore a sinistra della finestra se non validi", "Scartare i pacchetti con valore a destra della finestra anche se validi"], "answer": 1, "exp": "I pacchetti con numero di sequenza inferiore al bordo sinistro della finestra sono considerati troppo vecchi e vengono scartati a prescindere dalla validità."}]}, {"id": 20, "title": "Scheda 20 — IPSec (ESP, SA, Oakley e ISAKMP)", "questions": [{"q": "In IPSec, con il protocollo ESP si può realizzare:", "options": ["Il servizio di autenticazione e opzionalmente il servizio di segretezza", "Il servizio di segretezza e opzionalmente il servizio di autenticazione", "Solo il servizio di segretezza", "Il servizio di autenticazione"], "answer": 1, "exp": "ESP nasce per garantire la segretezza tramite cifratura, offrendo in aggiunta il servizio opzionale di autenticazione e integrità."}, {"q": "In IPSec, il protocollo ESP, diversamente da AH, garantisce:", "options": ["La modalità tunnel", "L'accesso da remoto", "La segretezza", "L'autenticazione"], "answer": 2, "exp": "A differenza di AH (che autentica ma non cifra), ESP garantisce la segretezza del traffico mediante crittografia."}, {"q": "In IPSec, nel protocollo ESP, il campo Authentication Data è generato:", "options": ["Tramite un codice MAC", "Tramite un hash", "Tramite cifratura RSA", "Tramite un'operazione di XOR sui campi precedenti"], "answer": 0, "exp": "Il campo Authentication Data (ICV) viene calcolato tramite un codice MAC (tipicamente HMAC) sui campi del pacchetto ESP."}, {"q": "In IPSec, nel protocollo ESP, il campo Padding serve fondamentalmente a:", "options": ["Allineare le word dei campi nel pacchetto ESP", "Si tratta di un campo opzionale", "Adattare il campo Payload Data alle esigenze di lunghezza per la cifratura", "Adattare il campo Payload Data alle esigenze di lunghezza per il calcolo del codice MAC"], "answer": 2, "exp": "Il padding adatta la lunghezza del payload ai multipli richiesti dai cifrari a blocchi (oltre a poter mascherare la lunghezza reale del traffico)."}, {"q": "In IPSec, nel protocollo ESP in modalità trasporto, l'intestazione ESP si trova:", "options": ["Prima della nuova intestazione IP", "Dopo l'intestazione IP originaria", "Prima dell'intestazione IP originaria", "Dopo la nuova intestazione IP"], "answer": 1, "exp": "In modalità trasporto non si crea un nuovo header IP: l'intestazione ESP viene inserita subito dopo l'intestazione IP originale."}, {"q": "In IPSec, esiste la necessità di impiegare combinazioni di SA per:", "options": ["Non esiste una necessità", "Implementare servizi di sicurezza diversi", "Modificare i servizi di sicurezza in essere", "Implementare più volte lo stesso servizio di sicurezza"], "answer": 1, "exp": "Poiché una singola SA implementa solo AH o solo ESP, combinare più SA (SA bundle) permette di applicare servizi diversi (es. tunnel + end-to-end)."}, {"q": "Nel caso di accesso host da remoto verso un server posto all'interno di una rete aziendale, quale di queste combinazioni di SA appare più adatta:", "options": ["Una SA di tipo trasporto", "Una SA di tipo trasporto fra host e gateway della rete con una o due SA fra gateway e server", "Una SA di tipo tunnel fra host e gateway della rete con una o due SA fra gateway e server", "Una SA di tipo tunnel fra host e gateway della rete con una o due SA fra host e server"], "answer": 3, "exp": "Si stabilisce una SA in modalità tunnel tra host remoto e gateway aziendale (VPN), combinata con una o due SA end-to-end tra host e server."}, {"q": "In IPSec la gestione delle chiavi si basa fondamentalmente su:", "options": ["Protocolli Oakley e ISAKMP", "Diffie-Hellman", "Protocollo Oakley", "Protocollo ISAKMP"], "answer": 0, "exp": "La gestione automatizzata delle chiavi in IPSec (IKE) combina Oakley (determinazione delle chiavi basata su Diffie-Hellman) e ISAKMP (negoziazione SA)."}, {"q": "In IPSec, il protocollo Oakley permette di difendersi dagli attacchi replay tramite:", "options": ["Cifratura RSA", "L'uso di nonce", "Modalità tunnel", "Non permette di difendersi da attacchi replay"], "answer": 1, "exp": "Oakley utilizza numeri casuali monouso (nonce) e cookie durante lo scambio per garantire la freschezza dei messaggi e prevenire replay."}, {"q": "In IPSec, quali delle seguenti affermazioni è falsa nel protocollo ISAKMP:", "options": ["ISAKMP prevede vari tipi di payload", "ISAKMP prevede un'intestazione generica per i vari tipi di payload", "ISAKMP non prevede un'intestazione ISAKMP ma solo un'intestazione generica", "ISAKMP prevede un'intestazione ISAKMP e un'intestazione generica"], "answer": 2, "exp": "È falso: ogni messaggio ISAKMP inizia con una specifica intestazione ISAKMP, seguita dai payload ciascuno preceduto da un'intestazione generica."}]}, {"id": 21, "title": "Scheda 21 — Protocollo SSL", "questions": [{"q": "Il protocollo SSL, nell'ambito dello stack dei protocolli TCP/IP, opera:", "options": ["A livello IP", "Sotto al livello TCP", "Sopra al livello TCP", "Allo stesso livello di IPSec"], "answer": 2, "exp": "SSL (e TLS) si colloca al di sopra del livello di trasporto TCP, proteggendo i protocolli applicativi (come HTTP, SMTP, ecc.)."}, {"q": "Il protocollo SSL è costituito da dei sotto-protocolli con le seguenti caratteristiche:", "options": ["Due protocolli allo stesso livello", "Un protocollo di base e tre protocolli a livello superiore", "Due protocolli a differenti livelli", "Un protocollo di base e uno a livello superiore"], "answer": 1, "exp": "SSL prevede un protocollo di base (SSL Record) su cui poggiano tre protocolli superiori di gestione: Handshake, Change Cipher Spec e Alert."}, {"q": "Una connessione SSL presenta le seguenti caratteristiche:", "options": ["Può prevedere più servizi", "Può essere stabilita all'interno di più sessioni", "Viene stabilita all'interno di una singola sessione", "Non condivide parametri di sicurezza con altre connessioni"], "answer": 2, "exp": "Ogni connessione SSL è associata a una singola sessione SSL, di cui eredita i parametri crittografici evitando costosi handshake ripetuti."}, {"q": "In SSL, il protocollo SSL Record fornisce due servizi:", "options": ["Un servizio di integrità e un servizio di segretezza", "Un servizio di integrità e un servizio di hash", "Un servizio di cifratura simmetrica e uno di cifratura asimmetrica", "Un servizio di firma digitale e di anonimato"], "answer": 0, "exp": "SSL Record garantisce confidenzialità (tramite cifratura simmetrica) e integrità del messaggio (tramite codice MAC)."}, {"q": "Nel protocollo SSL Record, il servizio di integrità del messaggio è realizzato mediante:", "options": ["Hash", "Codice MAC", "RSA", "Cifratura simmetrica"], "answer": 1, "exp": "SSL Record calcola un codice MAC (Message Authentication Code) utilizzando una chiave segreta condivisa per verificare l'integrità dei frammenti."}, {"q": "Nel protocollo SSL Record, la cifratura si applica a:", "options": ["Al testo in chiaro/compresso, al codice MAC e all'intestazione", "Al testo compresso", "Al testo in chiaro", "Al testo in chiaro/compresso e al codice MAC"], "answer": 3, "exp": "SSL Record cifra il blocco compresso unito al MAC (e l'eventuale padding), lasciando in chiaro l'intestazione del record."}, {"q": "In SSL, il protocollo Change Cipher Spec specifica:", "options": ["Di effettuare la decifratura", "Di non effettuare la cifratura", "Di cambiare la tipologia di cifratura", "Di mantenere la tipologia di cifratura in uso"], "answer": 2, "exp": "Il messaggio Change Cipher Spec comunica all'interlocutore di attivare la nuova suite crittografica appena negoziata."}, {"q": "In SSL, il protocollo Alert specifica:", "options": ["Il livello di severità dell'alert e la sua tipologia", "Il livello di severità dell'alert", "Invia un alert", "La tipologia di alert"], "answer": 0, "exp": "Ogni messaggio Alert è composto da 2 byte: il primo indica la gravità (warning o fatal) e il secondo descrive il tipo specifico di errore o avviso."}, {"q": "In SSL, il protocollo Handshake serve a:", "options": ["Autenticazione del client", "Autenticazione vicendevole del server e del client", "Autenticazione del server", "Inviare il codice MAC"], "answer": 1, "exp": "L'Handshake permette a client e server di autenticarsi reciprocamente, negoziare gli algoritmi crittografici e concordare le chiavi di sessione."}, {"q": "In SSL, quale delle seguenti non è una fase del protocollo Handshake:", "options": ["Autenticazione del server e scambio delle chiavi", "Inizializzazione delle funzionalità di sicurezza", "Autenticazione del client e scambio delle chiavi", "Autenticazione del client presso la CA"], "answer": 3, "exp": "Il client non si autentica presso la CA durante l'Handshake: le 4 fasi sono inizializzazione, autenticazione server/chiavi, autenticazione client/chiavi e conclusione."}]}, {"id": 22, "title": "Scheda 22 — TLS e HTTPS", "questions": [{"q": "Il protocollo TLS si presenta rispetto a SSL:", "options": ["Identico", "TLS è un'evoluzione di SSL", "SSL è un'evoluzione di TLS", "SSL è un sottoprotocollo di TLS"], "answer": 1, "exp": "TLS (Transport Layer Security) è la standardizzazione IETF evoluta a partire da SSL v3.0."}, {"q": "Quale delle seguenti non è una differenza fra SSL e TLS:", "options": ["Usano diversi codici MAC", "TLS usa una funzione di espansione dei valori segreti", "TLS supporta codici di allarme addizionali", "SSL si appoggia sul livello TCP mentre TLS sul livello IP"], "answer": 3, "exp": "Sia SSL sia TLS operano al di sopra del livello di trasporto TCP, non sul livello IP."}, {"q": "Nel protocollo TLS è prevista un'operazione di padding del tipo:", "options": ["Tale da ottenere una lunghezza totale multipla della dimensione dell'intestazione", "Tale da ottenere una lunghezza totale multipla della dimensione del blocco", "Tale da ottenere un numero di blocchi multiplo di 128", "Tale da ottenere la lunghezza totale minima di multipli della dimensione del blocco"], "answer": 1, "exp": "In TLS il padding può essere qualsiasi multiplo della dimensione del blocco (fino a 255 byte) per rendere più difficile l'analisi della lunghezza dei messaggi."}, {"q": "Nel protocollo TLS, la funzione pseudo-random ha l'obiettivo di:", "options": ["Generare numeri pseudo-casuali", "Comprimere i valori segreti in una serie di blocchi di dati sicuri", "Espandere i valori segreti in una serie di blocchi di dati sicuri", "Generare un codice MAC"], "answer": 2, "exp": "La PRF (Pseudo-Random Function) espande un segreto (es. pre-master/master secret) in blocchi di bit sicuri usati per derivare chiavi e IV."}, {"q": "Nel protocollo TLS, la funzione pseudo-random può essere:", "options": ["Iterata più volte per ottenere il numero di dati necessario", "Iterata due volte", "Iterata ma solo per un numero di volte definito dal protocollo stesso", "Non può essere iterata"], "answer": 0, "exp": "La funzione di espansione P_hash viene iterata tante volte quante servono a generare la quantità di materiale crittografico richiesto."}, {"q": "Nel protocollo TLS, la funzione pseudo-random ad ogni iterazione esegue la seguente operazione:", "options": ["HMAC(secret, HASH || seed)", "HMAC(secret, A(i+1))", "HMAC(secret, A(i-1))", "HMAC(secret, A(i-1) || seed)"], "answer": 3, "exp": "Ad ogni iterazione la funzione P_hash concatena il valore intermedio A precedente con il seed e applica HMAC con la chiave segreta."}, {"q": "Nel protocollo TLS, la funzione pseudo-random prende in ingresso:", "options": ["Una chiave", "Un valore segreto e un valore seed", "Due valori segreti e un valore seed", "Due chiavi, di cui una generata dall'altra"], "answer": 1, "exp": "La funzione P_hash (alla base della PRF) riceve in ingresso un valore segreto (secret) e un valore iniziale (seed)."}, {"q": "Il protocollo HTTPS è la combinazione di:", "options": ["TLS e SSL", "TLS (SSL) e FTP", "TLS (SSL) e HTTP ma solo per casi specifici", "TLS (SSL) e HTTP"], "answer": 3, "exp": "HTTPS (HTTP Secure) incapsula il protocollo applicativo HTTP all'interno di un canale protetto da TLS/SSL."}, {"q": "Nel protocollo HTTPS non vengono cifrati:", "options": ["L'URL della risorsa richiesta", "I contenuti della risorsa", "I contenuti dell'header HTTP", "L'intestazione IP"], "answer": 3, "exp": "HTTPS cifra l'intero livello HTTP (URL, header HTTP, cookie, body), ma l'intestazione IP (e TCP) resta in chiaro per consentire l'instradamento in rete."}, {"q": "Le porte utilizzate da HTTP e HTTPS sono rispettivamente:", "options": ["25 e 443", "80 e 25", "80 e 443", "443 e 80"], "answer": 2, "exp": "HTTP utilizza di default la porta TCP 80, mentre HTTPS utilizza la porta TCP 443."}]}, {"id": 23, "title": "Scheda 23 — Standard SET", "questions": [{"q": "Nello standard SET la segretezza del pagamento e dell'ordine è garantita tramite:", "options": ["Cifratura RSA", "Hash SHA-1", "Cifratura simmetrica DES", "Cifratura a chiave pubblica"], "answer": 2, "exp": "In SET i dati dell'ordine e del pagamento vengono cifrati con cifratura simmetrica DES (e la chiave monouso DES viene scambiata con RSA)."}, {"q": "Nello standard SET l'integrità dei dati trasmessi è garantita attraverso:", "options": ["Cifratura simmetrica DES", "La firma digitale basata su RSA e i codici hash SHA-1", "Cifratura simmetrica 3DES", "La codifica hash SHA-1"], "answer": 1, "exp": "SET utilizza firme digitali RSA applicate a digest generati con SHA-1 per garantire integrità e autenticità."}, {"q": "Nello standard SET, il venditore dialoga:", "options": ["Solo con il cliente", "Solo con la banca del cliente", "Con il cliente e il gateway di pagamento", "Solo con il gateway di pagamento"], "answer": 2, "exp": "Il venditore (merchant) comunica con il cliente per l'ordine e con il payment gateway per l'autorizzazione e la cattura del pagamento."}, {"q": "Nello standard SET, la doppia firma serve a:", "options": ["A collegare due messaggi per due diversi destinatari ma provenienti dallo stesso mittente", "Ad inviare le informazioni dell'ordine", "Ad inviare le informazioni del pagamento", "A garantire il venditore"], "answer": 0, "exp": "La doppia firma lega le informazioni d'ordine (OI, per il venditore) a quelle di pagamento (PI, per la banca) senza che ciascuno possa leggere i dati dell'altro."}, {"q": "Nello standard SET, la doppia firma DS è ottenuta:", "options": ["E(PRC, H[H(PI) || H(OI)])", "E(PRC, H(PI))", "E(PRC, H(OI))", "H[H(PI) || H(OI)]"], "answer": 0, "exp": "Si concatenano gli hash di PI e OI, se ne calcola l'hash complessivo e lo si firma con la chiave privata del cliente (PRC)."}, {"q": "Nello standard SET, per verificare la doppia firma il venditore e la banca eseguono una stessa operazione:", "options": ["Nessuna operazione comune", "L'hash delle informazioni dell'ordine", "La decifratura della doppia firma con la chiave pubblica del cliente", "La decifratura della doppia firma con la chiave privata del cliente"], "answer": 2, "exp": "Entrambi decifrano DS con la chiave pubblica del cliente per confrontarla con il digest calcolato combinando il proprio messaggio e l'hash dell'altro."}, {"q": "Nella Purchase Request dello standard SET, il cliente invia:", "options": ["Una chiave simmetrica monouso cifrata con la chiave pubblica del venditore", "Una chiave simmetrica monouso cifrata con la chiave pubblica del gateway di pagamento", "Una chiave simmetrica monouso non cifrata", "Una chiave simmetrica monouso cifrata con un hash"], "answer": 1, "exp": "Il cliente crea una busta digitale contenente la chiave simmetrica monouso Ks cifrata con la chiave pubblica del gateway di pagamento (così il venditore non può leggere PI)."}, {"q": "Nella Purchase Response dello standard SET, il venditore invia:", "options": ["Un blocco di conferma cifrato con la chiave pubblica del gateway di pagamento", "Un blocco di conferma cifrato con la sua chiave pubblica", "Un blocco di conferma cifrato con la sua chiave privata", "Un blocco di conferma cifrato con la chiave monouso inviata dal cliente"], "answer": 2, "exp": "Il venditore firma il blocco di risposta/conferma cifrandolo con la propria chiave privata, così il cliente ne verifica l'autenticità."}, {"q": "Nella fase di Authorization Request dello standard SET, il venditore invia al gateway di pagamento:", "options": ["Nessuna chiave simmetrica", "Una chiave simmetrica monouso diversa da quella inviatagli dal cliente", "Una chiave simmetrica monouso uguale a quella inviatagli dal cliente", "La propria chiave privata"], "answer": 1, "exp": "Il venditore genera una propria chiave simmetrica monouso (diversa da quella usata dal cliente) per proteggere il blocco di richiesta di autorizzazione."}, {"q": "Nello standard SET, la fase di cattura del pagamento avviene tra:", "options": ["Il venditore e il cliente", "Il venditore e l'emettitore", "Il venditore e il gateway di pagamento", "Il cliente e il gateway di pagamento"], "answer": 2, "exp": "La Payment Capture avviene tra il venditore e il gateway di pagamento per finalizzare il trasferimento dei fondi."}]}, {"id": 24, "title": "Scheda 24 — Intrusioni e Malware (Parte 1)", "questions": [{"q": "Con il termine 'intrusione' si intende:", "options": ["Un accesso non consentito ad un server", "Un accesso non consentito ad un sistema e alle informazioni in esso contenute", "Un accesso non consentito ad una applicazione", "Un accesso non consentito ad un documento"], "answer": 1, "exp": "Un'intrusione è qualsiasi accesso non autorizzato a un sistema informatico e alle risorse/informazioni in esso custodite."}, {"q": "Il file delle password generalmente contiene:", "options": ["Le password cifrate", "Nome utente cifrato e password in chiaro", "Nome utente e password in chiaro", "Nome utente e password cifrata"], "answer": 3, "exp": "I sistemi memorizzano l'identificativo utente (in chiaro) associato all'hash/forma cifrata della password, mai la password in chiaro."}, {"q": "Con il termine 'malware' si intende:", "options": ["Un virus informatico", "Un programma nascosto all’interno di un altro o indipendente, creato per compiere azioni illegittime e dannose", "Un attacco informatico", "Un programma infettato"], "answer": 1, "exp": "Malware (malicious software) è il termine generale per qualsiasi codice o programma malevolo, autonomo o ospitato in altri file."}, {"q": "Quando un malware si replica effettua:", "options": ["La copia di un file infetto", "La copia di se stesso sullo stesso computer o su altri", "La copia di se stesso sullo stesso disco", "Un'azione di attacco informatico"], "answer": 1, "exp": "La replicazione consiste nella capacità di un malware (come virus o worm) di creare copie di sé sul medesimo sistema o diffondersi su altri host."}, {"q": "Quale delle seguenti affermazioni è falsa:", "options": ["Tutti i malware sono programmi software", "Tutti i malware devono essere trasferiti in un sistema", "Tutti i malware si replicano", "Non sempre i malware compiono azioni dannose sui file"], "answer": 2, "exp": "Non tutti i malware si replicano: per esempio trojan, bombe logiche, spyware e keylogger in genere non si autoreplicano."}, {"q": "Quale di questi malware è specifico della posta elettronica:", "options": ["Bomba logica", "Worm", "Virus", "Spammer"], "answer": 3, "exp": "Lo spammer è specificamente progettato per inviare grandi volumi di messaggi indesiderati tramite posta elettronica."}, {"q": "Quale dei seguenti malware non è in realtà un software:", "options": ["Backdoor", "Worm", "Virus", "Trojan"], "answer": 0, "exp": "Una backdoor è concettualmente un punto di accesso segreto che aggira l'autenticazione, non necessariamente un programma malware autonomo."}, {"q": "Un virus è un programma che:", "options": ["Non è un programma", "Modifica altri programmi e contenuti eseguibili alterandoli; effettua copie di se stesso", "Non effettua copie di se stesso", "Si propaga tramite la posta elettronica"], "answer": 1, "exp": "Il virus necessita di un programma ospite: si aggancia a file eseguibili alterandoli per replicarsi quando vengono avviati."}, {"q": "La fase di propagazione del virus coincide con:", "options": ["L'avvio della sua azione dolosa", "Lo svolgimento della sua azione dolosa", "L'inserimento di copie di se stesso in altri programmi, dischi o memorie", "La replica di file infetti"], "answer": 2, "exp": "Durante la fase di propagazione il virus inserisce proprie copie in altri programmi o aree di memoria del sistema."}, {"q": "Con il termine 'virus polimorfico' si intende:", "options": ["Un virus che attacca file di tipo diverso", "Un virus che quando si replica modifica il suo aspetto e la sua tipologia di attacco", "Un virus che quando si replica non modifica il suo aspetto pur eseguendo diversi tipi di attacco", "Un virus che quando si replica modifica il suo aspetto ma esegue la stessa tipologia di attacco"], "answer": 3, "exp": "Il virus polimorfico muta la propria firma/codice ad ogni infezione per eludere gli antivirus, pur mantenendo inalterato il comportamento malevolo."}]}, {"id": 25, "title": "Scheda 25 — Malware (Parte 2) e DDoS", "questions": [{"q": "La caratteristica principale dei worm è:", "options": ["Usare la posta elettronica per diffondersi", "Non utilizzare le connessioni di rete", "Propagarsi in maniera attiva", "Usare i media digitali per diffondersi"], "answer": 2, "exp": "A differenza dei virus, i worm sono programmi autonomi che si propagano attivamente attraverso le reti sfruttando vulnerabilità."}, {"q": "In quale modo un worm decide come propagarsi:", "options": ["Sceglie prima le macchine vicine geograficamente", "Sulla base delle vulnerabilità", "Sulla base di una temporizzazione", "Scansionando la rete sulla base di criteri predefiniti dall'hacker"], "answer": 3, "exp": "Un worm individua i nuovi bersagli scansionando indirizzi di rete secondo strategie (casuali, locali, a lista) impostate dal suo creatore."}, {"q": "La Bomba Logica costituisce nello specifico:", "options": ["Un malware che si propaga tramite la posta elettronica", "Un virus indipendente", "Un attacco informatico", "Il codice incorporato in un malware e programmato per attivarsi"], "answer": 3, "exp": "La bomba logica è codice malevolo inserito in un programma legittimo o in un malware che rimane dormiente finché non si verifica una specifica condizione."}, {"q": "Con il termine Cavallo di Troia si indica un malware:", "options": ["All'interno di un altro programma apparentemente innocuo", "All'interno di un altro malware", "Una serie di malware", "Una rete di malware"], "answer": 0, "exp": "Un Trojan Horse si camuffa all'interno di un software apparentemente utile o innocuo per indurre l'utente ad eseguirlo."}, {"q": "Quale dei seguenti non è un malware vero e proprio:", "options": ["Worm", "Spyware", "Backdoor", "Trojan"], "answer": 2, "exp": "La backdoor è una porta di accesso segreta (spesso lasciata in fase di sviluppo o aperta da un attaccante), più che una categoria di software malevolo autonomo."}, {"q": "Quale delle seguenti definizioni descrive meglio il Backdoor:", "options": ["Servizio di rete", "Punto di accesso segreto di un programma che viene individuato da un hacker", "Punto di accesso con livello più basso di segretezza verso un sistema", "Punto di accesso verso un programma conosciuto da pochi"], "answer": 1, "exp": "Una backdoor (o trapdoor) è un punto d'ingresso segreto in un programma che permette di accedere aggirando i normali controlli di sicurezza."}, {"q": "Il malware Rootkit permette:", "options": ["Di accedere con profilo root su un certo sistema", "Di mantenere coperto un accesso illecito con profilo root su un certo sistema", "Di distribuire illecitamente i privilegi di root di un sistema", "Di bloccare l'accesso root ad un sistema"], "answer": 1, "exp": "Un rootkit nasconde la propria presenza e i processi/file dell'attaccante, consentendogli di mantenere in modo invisibile i privilegi di amministratore (root)."}, {"q": "Il malware Keylogger è in grado di:", "options": ["Leggere il file system del sistema attaccato", "Inibire l'inserimento dati da tastiera", "Di catturare login e password di un utente sotto attacco", "Di catturare i caratteri inseriti da tastiera"], "answer": 3, "exp": "Il keylogger registra sistematicamente tutto ciò che l'utente digita sulla tastiera (da cui poi l'attaccante può ricavare credenziali e messaggi)."}, {"q": "Un attacco DDoS cerca di minare:", "options": ["Le risorse interne di un server e/o le risorse di rete verso un certo servizio", "Le risorse interne di un server ma non le risorse di rete verso un certo servizio", "L'accesso di un utente verso un certo servizio", "I file system di più sistemi interconnessi"], "answer": 0, "exp": "Un Distributed Denial of Service mira a rendere indisponibile un servizio saturando la banda di rete e/o le risorse computazionali del server."}, {"q": "Nell'attacco DDoS di tipo SYN flood si inviano pacchetti TCP/IP SYN:", "options": ["Con indirizzo del sistema target corretto ma senza indirizzo di ritorno", "Con indirizzo del sistema target corretto ma indirizzo di ritorno errato", "Con indirizzo di ritorno uguale a quello del target", "Con indirizzo del sistema target errato"], "answer": 1, "exp": "Inviando richieste SYN con IP sorgente falsificato (spoofed), il server apre connessioni semi-aperte e attende invano l'ACK, esaurendo la tabella delle connessioni."}]}, {"id": 26, "title": "Scheda 26 — Firewall e Sicurezza Multilivello", "questions": [{"q": "Il firewall si frappone tra:", "options": ["Due host", "La rete interna e Internet", "Un host e la rete interna", "Ogni macchina in comunicazione"], "answer": 1, "exp": "Il firewall agisce come punto di controllo perimetrale tra una rete interna affidabile e una rete esterna non fidata come Internet."}, {"q": "Il principale scopo del firewall è:", "options": ["Proteggere la rete interna da eventuali attacchi esterni", "Proteggere la rete interna da eventuali attacchi interni", "Proteggere un singolo host della rete interna da eventuali attacchi", "Proteggere due host reciprocamente"], "answer": 0, "exp": "Il firewall filtra il traffico di confine per proteggere la rete interna da accessi non autorizzati e attacchi provenienti dall'esterno."}, {"q": "Il firewall monitora il traffico dati:", "options": ["In ingresso", "In uscita", "In ingresso e in uscita", "In ingresso e in uscita solo da alcuni host"], "answer": 2, "exp": "Un firewall controlla sia il traffico in entrata verso la rete interna sia quello in uscita verso l'esterno secondo le policy aziendali."}, {"q": "Il firewall non può effettuare filtraggio del traffico sulla base di:", "options": ["Indirizzi IP", "Tipologie di applicazioni", "Tipologie di contenuti", "Dati provenienti da reti wireless"], "answer": 3, "exp": "Un firewall filtra in base a IP, porte, applicazioni e contenuti, ma non può controllare traffico wireless locale che aggira il perimetro."}, {"q": "Il firewall è in grado di fornire anche:", "options": ["Protezione da attacchi interni", "Un punto di osservazione di eventi relativi alla sicurezza della rete interna", "Nient'altro che una barriera di sicurezza", "Protezione da documenti infettati da virus"], "answer": 1, "exp": "Poiché tutto il traffico di confine lo attraversa, il firewall funge da punto ideale di logging, audit e monitoraggio degli eventi di sicurezza."}, {"q": "Il firewall a filtraggio di pacchetti IP può operare:", "options": ["A livello di applicazione", "A livello fisico", "A livello di indirizzi sorgente/destinazione", "Ad ogni livello"], "answer": 2, "exp": "Un packet-filtering firewall esamina gli header IP e TCP/UDP (indirizzi sorgente/destinazione, porte e protocollo)."}, {"q": "La regola di firewall a filtraggio di pacchetti con Direzione=Out, Protocollo=TCP, Porta Dest= >1023 consente:", "options": ["Traffico dati in uscita per il protocollo TCP su una porta di uscita superiore a 1023", "Traffico dati in entrata per il protocollo TCP su una porta di ingresso superiore a 1023", "Traffico dati in uscita per il protocollo TCP su indirizzi IP superiori a 1023", "Traffico dati in uscita per il protocollo TCP uguale a un Kbyte"], "answer": 0, "exp": "La regola autorizza pacchetti TCP in uscita (Out) indirizzati a porte superiori alla 1023 (porte non well-known)."}, {"q": "Quale tipo di firewall esercita il filtraggio sulla base delle applicazioni consentite:", "options": ["A pacchetti", "Proxy a livello di applicazione", "A ispezione di stati", "Controllo indirizzi IP"], "answer": 1, "exp": "L'Application-Level Gateway (proxy) funge da intermediario e ispeziona il traffico specifico dei protocolli applicativi (HTTP, FTP, SMTP, ecc.)."}, {"q": "La sicurezza multilivello indica:", "options": ["Una politica di sicurezza a strati", "Una politica di sicurezza in cui le informazioni sono accessibili sulla base di diversi livelli gerarchici", "Una politica di sicurezza con controlli gerarchici", "Una politica di sicurezza che implica più livelli di controllo"], "answer": 1, "exp": "Nei modelli di sicurezza multilivello (es. Bell-LaPadula), soggetti e oggetti hanno classificazioni gerarchiche (es. Riservato, Segreto, Top Secret)."}, {"q": "Cosa permette la proprietà 'no write down':", "options": ["Un soggetto di livello 3 non può leggere in un documento di livello 2", "Un soggetto di livello 2 non può leggere in un documento di livello 3", "Un soggetto di livello 2 non può scrivere in un documento di livello 3", "Un soggetto di livello 3 non può scrivere in un documento di livello 2"], "answer": 3, "exp": "La *-property (no write down) di Bell-LaPadula impedisce a un soggetto con clearance più alta (es. livello 3) di scrivere in un oggetto di livello inferiore (livello 2), evitando fughe di informazioni."}]}, {"id": 27, "title": "Scheda 27 — Blockchain (Struttura e Proof-of-Work)", "questions": [{"q": "La Blockchain è:", "options": ["Una tecnologia esclusiva per il trasferimento di denaro", "Una tecnologia basata su Bitcoin", "Una tecnologia che utilizza strumenti crittografici e DLT", "Una tecnologia basata su criptovalute"], "answer": 2, "exp": "La Blockchain è un registro distribuito (DLT — Distributed Ledger Technology) reso immutabile e sicuro tramite strumenti crittografici."}, {"q": "I vantaggi base offerti da Blockchain sono:", "options": ["Trasferimenti di denaro più veloci ma con costi superiori", "Transazioni quasi istantanee, senza intermediari e costi ridotti", "Trasferimenti di denaro quasi istantanei e costi ridotti verso la banca", "Zero commissioni bancarie"], "answer": 1, "exp": "La disintermediazione tramite rete P2P permette transazioni dirette, rapide e con commissioni inferiori rispetto ai circuiti tradizionali."}, {"q": "Quali delle seguenti affermazioni su Blockchain è errata:", "options": ["Ogni blocco della catena dipende dal precedente", "Ogni blocco della catena contiene informazioni su delle transazioni", "Ogni blocco della catena contiene informazioni su delle transazioni ma non si vedono le cifre coinvolte", "Le identità dei soggetti coinvolti nelle transazioni non sono in chiaro"], "answer": 2, "exp": "È falso: nelle blockchain pubbliche (come Bitcoin) gli importi delle transazioni sono visibili pubblicamente, mentre le identità sono pseudonime."}, {"q": "Ogni blocco della Blockchain contiene:", "options": ["Hash del blocco precedente e di quello attuale, le transazioni e anche l'hash di quello successivo", "Hash del blocco precedente ma non di quello attuale", "I dati relativi alle transazioni", "Hash del blocco attuale"], "answer": 2, "exp": "Ogni blocco contiene i dati delle transazioni (oltre all'hash del blocco precedente e al nonce); non può mai contenere l'hash del blocco successivo."}, {"q": "Per generare l'hash di un blocco della Blockchain, i dati che vengono passati in input all'hash sono:", "options": ["L'hash del blocco precedente e il nonce", "I dati delle transazioni del blocco attuale, l'hash del blocco precedente e il nonce", "I dati delle transazioni del blocco attuale e l'hash del blocco precedente", "I dati delle transazioni del blocco attuale, l'hash del blocco precedente, il nonce del blocco precedente e di quello attuale"], "answer": 1, "exp": "L'hash del blocco lega insieme le transazioni del blocco corrente, l'hash del blocco precedente (che forma la catena) e il nonce."}, {"q": "In Blockchain, cosa rappresenta il nonce:", "options": ["Un numero casuale", "Il numero soluzione della PoW", "La chiave dell'hash", "L'uscita dell'hash"], "answer": 1, "exp": "Il nonce è il numero che i miner variano per trovare un hash del blocco che soddisfi il requisito della Proof-of-Work."}, {"q": "In Blockchain, cos'è la Proof-of-Work:", "options": ["Un problema di sicurezza", "Un problema crittografico senza soluzione", "Un problema crittografico computazionalmente semplice ma la cui verifica del risultato ottenuto è molto complessa", "Un problema crittografico computazionalmente complesso ma la cui verifica del risultato ottenuto è molto semplice"], "answer": 3, "exp": "La PoW è asimmetrica: trovare un nonce valido richiede moltissimi tentativi di calcolo, ma verificare che l'hash rispetti il target richiede un singolo calcolo hash."}, {"q": "In Blockchain, in cosa consiste la Proof-of-Work:", "options": ["Trovare un nonce", "Trovare un nonce tale che l'hash del nonce stesso e di altri dati produca un codice hash con caratteristiche specifiche", "Trovare un nonce tale che l'hash di altri dati produca un codice hash con caratteristiche specifiche", "Trovare un nonce le cui cifre iniziali siano degli 0"], "answer": 1, "exp": "Consiste nell'individuare un nonce tale che l'hash calcolato su (transazioni, hash precedente, nonce) inizi con un certo numero di zeri (sotto una soglia target)."}, {"q": "Se un attaccante modifica un dato di un blocco della Blockchain succede che:", "options": ["Tutti i blocchi della Blockchain sono invalidati", "Il blocco attuale e tutti quelli successivi della Blockchain sono invalidati", "Cambiano solo gli hash del blocco attuale e del successivo", "Cambiano i nonce del blocco attuale e del successivo"], "answer": 1, "exp": "Alterare un blocco ne cambia l'hash, rompendo il collegamento crittografico con il blocco successivo e invalidando l'intera catena da quel punto in avanti."}, {"q": "Un attaccante che modifica un blocco della Blockchain deve:", "options": ["Un diverso nonce ma che cominci per 0", "Usare lo stesso nonce ma un diverso hash valido", "Ritrovare un nuovo nonce e conseguentemente un diverso hash valido", "Ritrovare un nuovo nonce ma riprodurre lo stesso hash valido"], "answer": 2, "exp": "Per rendere nuovamente valido il blocco modificato (e tutti i successivi), l'attaccante deve risolvere da capo la PoW trovando nuovi nonce e nuovi hash validi."}]}, {"id": 28, "title": "Scheda 28 — Blockchain (Rete P2P e Mining)", "questions": [{"q": "In Blockchain, la sicurezza è data da:", "options": ["La rete P2P e il Ledger distribuito", "La rete P2P", "Il Ledger distribuito", "Il grande numero di nodi presenti nella rete P2P"], "answer": 0, "exp": "La combinazione di crittografia, rete peer-to-peer decentralizzata e registro distribuito replicato su tutti i nodi rende la blockchain resistente alle manomissioni."}, {"q": "In Blockchain, un attaccante che sia riuscito a ricalcolare una blockchain 'modificata' è in grado di:", "options": ["Alterare il Ledger distribuito inviando a tutti la nuova blockchain", "Alterare il Ledger distribuito", "Alterare il Ledger distribuito solo se guadagna il consenso della metà più uno dei nodi della rete P2P", "Alterare il Ledger distribuito solo se guadagna il consenso di alcuni nodi della rete P2P"], "answer": 2, "exp": "Per imporre una catena alterata alla rete occorre ottenere il consenso della maggioranza (>50%) dei nodi / potenza computazionale (attacco del 51%)."}, {"q": "In Blockchain, ognuno dei nodi della rete P2P possiede:", "options": ["Una versione del Ledger non pubblica", "Una versione del Ledger", "Una versione del Ledger sincronizzata", "Una versione del Ledger e l'ultimo blocco"], "answer": 2, "exp": "I nodi della rete P2P mantengono una copia completa e costantemente sincronizzata del registro distribuito."}, {"q": "Il processo di 'mining' consiste in:", "options": ["Recuperare Bitcoin distribuiti nella rete P2P", "Risolvere la PoW e ottenere Bitcoin", "Aggiornare la blockchain", "Aggiornare il Ledger distribuito"], "answer": 1, "exp": "Il mining è l'attività competitiva con cui i nodi risolvono la Proof-of-Work per validare un nuovo blocco, ricevendo in cambio una ricompensa in Bitcoin."}, {"q": "I 'miner' sono:", "options": ["Nodi di attacco alla blockchain", "Nodi della rete P2P", "Nodi specifici della rete P2P che si occupano di aggiornare il Ledger", "Nodi specifici della rete P2P che si occupano di risolvere le PoW"], "answer": 3, "exp": "I miner sono nodi specializzati della rete P2P che dedicano potenza di calcolo alla risoluzione delle Proof-of-Work."}, {"q": "I 'miner' svolgono il compito primario di:", "options": ["Aggiungere un nuovo blocco alla blockchain", "Risolvere un problema crittografico complesso", "Verificare le soluzioni delle PoW", "Aggiornarsi sulla rete P2P"], "answer": 1, "exp": "Il loro compito primario è risolvere il complesso problema crittografico della PoW necessario per poter proporre un nuovo blocco."}, {"q": "Una volta che un 'miner' ha trovato la soluzione deve:", "options": ["Aggiungere il nuovo blocco alla blockchain", "Richiedere la ricompensa in BTC", "Pubblicarla agli altri nodi", "Pubblicarla nel Ledger"], "answer": 2, "exp": "Appena trova il nonce valido, il miner diffonde il blocco e la soluzione agli altri nodi della rete P2P affinché la verifichino e la accettino."}, {"q": "In una transazione blockchain, i nodi della rete verificano:", "options": ["La correttezza della transazione", "La provenienza della richiesta", "La PoW", "L'hash del blocco"], "answer": 0, "exp": "Ogni nodo verifica la validità formale e crittografica delle transazioni (firme, assenza di doppia spesa, saldo disponibile)."}, {"q": "Se un 'miner' che sta risolvendo una PoW viene battuto sul tempo da un altro deve:", "options": ["Finire di risolvere la PoW", "Controllare la soluzione trovata dall'altro", "Riuscire a trovare la soluzione anche se in breve tempo", "Disconnettersi dalla rete P2P"], "answer": 1, "exp": "Quando riceve un nuovo blocco valido da un altro miner, verifica la soluzione trovata, aggiorna la propria catena e passa a minare il blocco successivo."}, {"q": "Stando ai dati di Giugno 2019, la dimensione della blockchain di Bitcoin era dell'ordine di:", "options": ["100 MB", "1 GB", "100 GB", "1 TB"], "answer": 2, "exp": "A giugno 2019 l'intera blockchain di Bitcoin superava i 200 GB, risultando quindi dell'ordine delle centinaia di GB (100 GB)."}]}, {"id": 29, "title": "Scheda 29 — Comunicazioni Anonime (Crowds e Mix)", "questions": [{"q": "Qual è il concetto che sta dietro la necessità di comunicazioni anonime:", "options": ["Svolgere attività fraudolente", "Proteggere i messaggi dei soggetti coinvolti", "Proteggere le identità dei soggetti coinvolti", "Accedere ad informazioni compromettenti"], "answer": 2, "exp": "Le comunicazioni anonime mirano a nascondere chi sta comunicando con chi, proteggendo le identità e non solo il contenuto dei messaggi."}, {"q": "Quale delle seguenti affermazioni in merito alle comunicazioni anonime è corretta:", "options": ["Effettuare la comunicazione con un proxy garantisce sempre l'anonimato del mittente", "La crittografia non è sufficiente a garantire anonimato", "Effettuare la comunicazione con un proxy garantisce sempre l'anonimato", "La crittografia è sufficiente a garantire anonimato"], "answer": 1, "exp": "La crittografia protegge il contenuto del messaggio, ma gli indirizzi IP e i metadati del traffico restano osservabili (analisi del traffico)."}, {"q": "L'idea base del protocollo Crowds è quella di:", "options": ["Nascondere le comunicazioni di un utente facendole passare casualmente in un gruppo di utenti simili", "Nascondere le comunicazioni di un utente facendole passare da un proxy", "Nascondere le comunicazioni di un utente facendole passare sempre dagli stessi utenti del crowd", "Annidare le comunicazioni secondo la tecnica di onion routing"], "answer": 0, "exp": "Crowds confonde il singolo utente 'nella folla' (crowd) inoltrando casualmente le richieste tra i membri del gruppo."}, {"q": "Nel protocollo Crowds, la richiesta del mittente:", "options": ["Segue un percorso non casuale", "Passa da un solo jondo del crowd", "Attraversa tutti i proxy jondo del crowd", "Attraversa alcuni proxy jondo del crowd"], "answer": 3, "exp": "La richiesta rimbalza in modo probabilistico attraverso un certo numero di nodi (jondo) prima di essere inviata al server di destinazione."}, {"q": "Nel protocollo Crowds, un proxy jondo decide di inoltrare la richiesta ricevuta verso un altro jondo se:", "options": ["La richiesta è già passata da un numero sufficiente di jondo", "La richiesta contiene un'intestazione specifica", "Il risultato del lancio di una moneta indica di inoltrare", "Si è esaurito il numero di passaggi previsto"], "answer": 2, "exp": "Ogni jondo effettua una scelta probabilistica (lancio di una moneta truccata con probabilità pf) per decidere se inoltrare a un altro jondo o al destinatario finale."}, {"q": "Nel protocollo Crowds, i collegamenti fra proxy jondo sono:", "options": ["Cifrati con crittografia a chiave pubblica", "Cifrati con crittografia a chiave simmetrica", "Non cifrati", "Cifrati con crittografia a chiave pubblica ma solo all'ingresso e all'uscita del crowd"], "answer": 1, "exp": "I collegamenti tra coppie di jondo sono protetti con chiavi simmetriche condivise per impedire a osservatori locali di correlare il traffico."}, {"q": "Nel protocollo Mix, ogni proxy possiede:", "options": ["Una coppia di chiavi pubblica/privata", "Una chiave segreta", "La chiave pubblica del proxy con cui deve comunicare", "La chiave pubblica del mittente"], "answer": 0, "exp": "Ciascun nodo Mix (proxy) dispone di una propria coppia di chiavi asimmetriche (pubblica/privata) per la cifratura a strati."}, {"q": "Nel protocollo Mix, il messaggio del mittente verso il destinatario è cifrato con:", "options": ["Le chiavi private dei proxy da cui deve transitare", "La chiave pubblica del primo proxy", "Le chiavi pubbliche dei proxy da cui deve transitare", "La chiave pubblica dell'ultimo proxy"], "answer": 2, "exp": "Il mittente cifra il messaggio a strati utilizzando le chiavi pubbliche di tutti i proxy Mix lungo il percorso scelto."}, {"q": "Nel protocollo Mix, il messaggio del mittente verso il destinatario è cifrato nel seguente ordine:", "options": ["Non esiste un ordine definito", "Prima la cifratura relativa all'ultimo proxy e poi le altre", "Prima la cifratura relativa al primo proxy e poi le altre", "Prima la cifratura relativa all'ultimo proxy e poi quella relativa al primo proxy"], "answer": 1, "exp": "Si cifra 'a cipolla' partendo dall'ultimo proxy fino al primo, così il primo proxy rimuove lo strato esterno e inoltra al successivo."}, {"q": "Nel protocollo Mix, si implementa anche un'operazione di 'mixing' che consiste nel:", "options": ["Raccogliere richieste in un certo intervallo di tempo e mescolarle", "Inviare traffico 'dummy'", "Raccogliere richieste in un certo intervallo di tempo e reinoltrarle con ritardi definiti", "Raccogliere richieste in un certo intervallo di tempo e reinoltrarle in ordine casuale"], "answer": 3, "exp": "Il nodo Mix raccoglie più messaggi in un batch e li rispedisce in ordine casuale per impedire la correlazione temporale tra ingressi e uscite."}]}, {"id": 30, "title": "Scheda 30 — Rete Tor e Deep Web", "questions": [{"q": "La rete Tor è basata su:", "options": ["Il protocollo Crowd", "Il protocollo MIX", "Il protocollo SSL", "Il protocollo Diffie-Hellman"], "answer": 1, "exp": "Tor (The Onion Router) implementa l'onion routing, un'evoluzione diretta del protocollo Mix con cifratura a strati."}, {"q": "Nella rete Tor, la lista dei Tor relay si ottiene da:", "options": ["Un qualsiasi Tor relay", "I Tor relay di guardia", "Un directory server", "Da una CA"], "answer": 2, "exp": "Il client Tor scarica l'elenco aggiornato dei relay disponibili e delle relative chiavi dai directory server."}, {"q": "Nella rete Tor, una volta instaurato, il percorso fra i Tor relay viene mantenuto:", "options": ["Mantenuto per sempre", "Per un certo periodo di tempo", "Fino a quando non viene individuato", "Fino a quando non cade la connessione"], "answer": 1, "exp": "Per aumentare l'anonimato, Tor rinnova periodicamente il circuito (tipicamente ogni circa 10 minuti) scegliendo nuovi relay."}, {"q": "Nella rete Tor, i Tor relay di guardia servono a:", "options": ["Non hanno compiti particolari", "Impedire ad un attaccante di connettersi alla rete Tor", "Impedire ad un attaccante di diventare un relay del circuito", "Impedire ad un attaccante di diventare il primo relay del circuito"], "answer": 3, "exp": "Gli Entry Guard sono un ristretto set di relay affidabili usati come primo nodo, riducendo la probabilità che un attaccante controlli il nodo d'ingresso."}, {"q": "Nella rete Tor, i 'servizi nascosti' sono:", "options": ["Servizi web a cui non si riesce ad accedere", "Servizi di cui non è visibile l'indirizzo IP", "Servizi web non legittimi", "Servizi a cui si accede solo dopo una registrazione specifica"], "answer": 1, "exp": "Gli Onion Services (servizi nascosti .onion) permettono di offrire siti o servizi mantenendo nascosto l'indirizzo IP reale del server."}, {"q": "Nell'accesso ai 'servizi nascosti' della rete Tor, i punti di introduzione sono:", "options": ["Punti di accesso alla rete Tor", "Dei Tor relay su cui accedere ad un 'servizio nascosto'", "Dei Tor relay su cui il 'servizio nascosto' espone il proprio servizio", "Dei server di guardia"], "answer": 2, "exp": "Il servizio nascosto sceglie alcuni Tor relay come Introduction Points attraverso cui annuncia e riceve richieste di contatto senza rivelare il proprio IP."}, {"q": "Nell'accesso ai 'servizi nascosti' della rete Tor, cosa rappresenta un relay di rendezvous:", "options": ["Un Tor relay selezionato dall'utente per ricevere il servizio", "Un Tor relay di guardia", "Un relay scelto fra i punti di introduzione", "Un Tor relay selezionato dal 'servizio nascosto' per erogarvi il servizio"], "answer": 0, "exp": "Il client seleziona un Tor relay casuale come Rendezvous Point, dove poi si incontreranno il circuito del client e quello del servizio nascosto."}, {"q": "Nell'accesso ai 'servizi nascosti' della rete Tor, dove l'utente comunica il Tor relay di rendezvous:", "options": ["Su più Tor relay", "Su un qualsiasi Tor relay", "Sul Tor relay di rendezvous", "In uno dei punti di introduzione"], "answer": 3, "exp": "L'utente invia un messaggio cifrato a uno degli Introduction Points del servizio nascosto indicando l'indirizzo del Rendezvous Point e un cookie segreto."}, {"q": "Quale delle seguenti affermazioni sul Deep Web è vera:", "options": ["Nel Deep Web ci sono solo contenuti proibiti", "Nel Deep Web ci sono pagine indicizzate", "Nel Deep Web ci sono le pagine non indicizzate", "Il Deep Web è solo una porzione ridotta del web"], "answer": 2, "exp": "Il Deep Web comprende l'insieme di tutte le risorse web non indicizzate dai comuni motori di ricerca (webmail, home banking, aree riservate, database)."}, {"q": "Il Deep Web è accessibile tramite:", "options": ["Un comune browser", "La rete Tor", "La cifratura asimmetrica", "Un portale protetto"], "answer": 0, "exp": "A differenza del Dark Web (che richiede reti come Tor), il Deep Web è accessibile con un normale browser (es. accedendo alla propria casella email o area bancaria)."}]}];
+
+// Storage keys
+const KEY_SCORES = "sec_quiz_scores_v1";
+const KEY_WRONG  = "sec_quiz_wrong_v1";
+const KEY_THEME  = "sec_quiz_theme_v1";
+
+let bestScores = JSON.parse(localStorage.getItem(KEY_SCORES) || "{}");
+let wrongBank  = JSON.parse(localStorage.getItem(KEY_WRONG)  || "[]"); // array of "schedaId-qIndex"
+
+// Active session state
+let session = {
+  mode: "scheda", // "scheda" | "random" | "wrong" | "retry"
+  schedaId: null,
+  title: "",
+  items: [], // { uid, schedaId, schedaTitle, q, options, correctText, exp, shuffledOptions, userSelected }
+  index: 0,
+  lastCount: 30
+};
+
+function saveStorage() {
+  localStorage.setItem(KEY_SCORES, JSON.stringify(bestScores));
+  localStorage.setItem(KEY_WRONG, JSON.stringify(wrongBank));
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Theme handling
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "Tema chiaro" : "Tema scuro";
+  localStorage.setItem(KEY_THEME, theme);
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+applyTheme(localStorage.getItem(KEY_THEME) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Vuoi davvero azzerare tutti i punteggi salvati e l'elenco degli errori?")) {
+    bestScores = {};
+    wrongBank = [];
+    saveStorage();
+    renderHome();
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input", renderSchedeGrid);
+
+function showView(id) {
+  ["homeView", "quizView", "resultsView"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  renderHome();
+  showView("homeView");
+}
+
+function renderHome() {
+  const completedIds = Object.keys(bestScores);
+  document.getElementById("statCompleted").textContent = `${completedIds.length} / ${QUIZ_DATA.length}`;
+  if (completedIds.length > 0) {
+    const sum = completedIds.reduce((acc, k) => acc + bestScores[k], 0);
+    const avg = Math.round((sum / (completedIds.length * 10)) * 100);
+    document.getElementById("statAvg").textContent = `${avg}%`;
+  } else {
+    document.getElementById("statAvg").textContent = "—";
+  }
+  document.getElementById("statWrong").textContent = wrongBank.length;
+
+  const btnWrong = document.getElementById("btnReviewWrong");
+  btnWrong.textContent = `Ripassa gli Errori (${wrongBank.length})`;
+  btnWrong.disabled = wrongBank.length === 0;
+
+  renderSchedeGrid();
+}
+
+function renderSchedeGrid() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const grid = document.getElementById("schedeGrid");
+  grid.innerHTML = "";
+
+  const filtered = QUIZ_DATA.filter(s => {
+    if (!q) return true;
+    if (s.title.toLowerCase().includes(q) || `scheda ${s.id}`.includes(q)) return true;
+    return s.questions.some(item => item.q.toLowerCase().includes(q));
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">Nessuna scheda trovata per "${q}".</div>`;
+    return;
+  }
+
+  filtered.forEach(s => {
+    const score = bestScores[s.id];
+    let badgeClass = "score-badge";
+    let badgeText = "Non svolta";
+    if (score !== undefined) {
+      badgeText = `Best: ${score}/10`;
+      if (score >= 8) badgeClass += " good";
+      else if (score >= 6) badgeClass += " mid";
+      else badgeClass += " low";
+    }
+
+    const card = document.createElement("div");
+    card.className = "scheda-card";
+    card.onclick = () => startScheda(s.id);
+    const cleanTopic = s.title.includes("—") ? s.title.split("—")[1].trim() : s.title;
+    card.innerHTML = `
+      <div class="scheda-top">
+        <span class="scheda-num">Scheda ${s.id}</span>
+        <span class="${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="scheda-title">${cleanTopic}</div>
+      <div class="scheda-footer">
+        <span>10 domande</span>
+        <span style="color:var(--primary);font-weight:700;">Avvia →</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buildItems(rawList, shuffleQ) {
+  const shuffleAns = document.getElementById("optShuffleAnswers").checked;
+  const list = shuffleQ ? shuffleArray(rawList) : [...rawList];
+  return list.map(entry => {
+    const correctText = entry.options[entry.answer];
+    const opts = shuffleAns ? shuffleArray(entry.options) : [...entry.options];
+    return {
+      uid: entry.uid,
+      schedaId: entry.schedaId,
+      schedaTitle: entry.schedaTitle,
+      q: entry.q,
+      correctText,
+      exp: entry.exp,
+      shuffledOptions: opts,
+      userSelected: null
+    };
+  });
+}
+
+function getAllFlatQuestions() {
+  const all = [];
+  QUIZ_DATA.forEach(s => {
+    s.questions.forEach((q, idx) => {
+      all.push({
+        uid: `${s.id}-${idx}`,
+        schedaId: s.id,
+        schedaTitle: s.title,
+        q: q.q,
+        options: q.options,
+        answer: q.answer,
+        exp: q.exp
+      });
+    });
+  });
+  return all;
+}
+
+function startScheda(schedaId) {
+  const s = QUIZ_DATA.find(x => x.id === schedaId);
+  if (!s) return;
+  const raw = s.questions.map((q, idx) => ({
+    uid: `${s.id}-${idx}`,
+    schedaId: s.id,
+    schedaTitle: s.title,
+    q: q.q,
+    options: q.options,
+    answer: q.answer,
+    exp: q.exp
+  }));
+  const shuffleQ = document.getElementById("optShuffleQuestions").checked;
+  session = {
+    mode: "scheda",
+    schedaId: s.id,
+    title: s.title,
+    items: buildItems(raw, shuffleQ),
+    index: 0,
+    lastCount: 10
+  };
+  startSessionView();
+}
+
+function startRandomExam(count) {
+  const pool = shuffleArray(getAllFlatQuestions()).slice(0, count);
+  session = {
+    mode: "random",
+    schedaId: null,
+    title: `Esame Casuale (${count} domande)`,
+    items: buildItems(pool, false),
+    index: 0,
+    lastCount: count
+  };
+  startSessionView();
+}
+
+function startWrongReview() {
+  if (wrongBank.length === 0) return;
+  const all = getAllFlatQuestions();
+  const pool = all.filter(item => wrongBank.includes(item.uid));
+  session = {
+    mode: "wrong",
+    schedaId: null,
+    title: `Ripasso Errori (${pool.length} domande)`,
+    items: buildItems(pool, true),
+    index: 0,
+    lastCount: pool.length
+  };
+  startSessionView();
+}
+
+function startSessionView() {
+  document.getElementById("quizTitle").textContent = session.title;
+  showView("quizView");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = session.items[session.index];
+  const total = session.items.length;
+  const currentScore = session.items.filter(x => x.userSelected === x.correctText).length;
+
+  document.getElementById("quizCounter").textContent = `${session.index + 1} / ${total}`;
+  document.getElementById("quizScore").textContent = `Corrette: ${currentScore}`;
+  document.getElementById("progressFill").style.width = `${((session.index + 1) / total) * 100}%`;
+
+  document.getElementById("qTag").textContent = `${item.schedaTitle} · Domanda ${session.index + 1}`;
+  document.getElementById("qText").textContent = item.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const answered = item.userSelected !== null;
+
+  item.shuffledOptions.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.disabled = answered;
+
+    if (answered) {
+      if (optText === item.correctText) btn.classList.add("correct");
+      else if (optText === item.userSelected) btn.classList.add("wrong");
+    }
+
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span></span>`;
+    btn.querySelector("span:last-child").textContent = optText;
+    btn.onclick = () => selectOption(optText);
+    list.appendChild(btn);
+  });
+
+  const expBox = document.getElementById("explanationBox");
+  if (answered) {
+    const isRight = item.userSelected === item.correctText;
+    expBox.className = `explanation-box ${isRight ? "is-correct" : "is-wrong"}`;
+    document.getElementById("explanationTitle").textContent = isRight ? "Risposta corretta!" : "Risposta errata";
+    document.getElementById("explanationText").textContent = item.exp;
+  } else {
+    expBox.className = "explanation-box hidden";
+  }
+
+  document.getElementById("btnPrev").disabled = session.index === 0;
+  const btnNext = document.getElementById("btnNext");
+  btnNext.textContent = session.index === total - 1 ? "Vedi risultati →" : "Avanti →";
+}
+
+function selectOption(optText) {
+  const item = session.items[session.index];
+  if (item.userSelected !== null) return;
+  item.userSelected = optText;
+
+  if (optText === item.correctText) {
+    // Remove from wrongBank if present
+    const idx = wrongBank.indexOf(item.uid);
+    if (idx !== -1) {
+      wrongBank.splice(idx, 1);
+      saveStorage();
+    }
+  } else {
+    // Add to wrongBank if not present
+    if (!wrongBank.includes(item.uid)) {
+      wrongBank.push(item.uid);
+      saveStorage();
+    }
+  }
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (session.index > 0) {
+    session.index--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (session.index < session.items.length - 1) {
+    session.index++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  const total = session.items.length;
+  const correct = session.items.filter(x => x.userSelected === x.correctText).length;
+  const pct = Math.round((correct / total) * 100);
+  const errors = session.items.filter(x => x.userSelected !== x.correctText);
+
+  if (session.mode === "scheda" && session.schedaId !== null) {
+    const prev = bestScores[session.schedaId] ?? -1;
+    if (correct > prev) {
+      bestScores[session.schedaId] = correct;
+      saveStorage();
+    }
+  }
+
+  document.getElementById("resTitle").textContent = session.title;
+  const scoreEl = document.getElementById("resScore");
+  scoreEl.textContent = `${pct}%`;
+  scoreEl.className = `result-score ${pct >= 60 ? "pass" : "fail"}`;
+  document.getElementById("resSub").textContent = `Hai risposto correttamente a ${correct} domande su ${total}.`;
+
+  const btnRetryErr = document.getElementById("btnRetryErrors");
+  btnRetryErr.classList.toggle("hidden", errors.length === 0);
+  btnRetryErr.textContent = `Ripeti solo gli errori (${errors.length})`;
+
+  const btnNextScheda = document.getElementById("btnNextScheda");
+  const hasNextScheda = session.mode === "scheda" && session.schedaId < QUIZ_DATA.length;
+  btnNextScheda.classList.toggle("hidden", !hasNextScheda);
+
+  const reviewEl = document.getElementById("reviewContainer");
+  reviewEl.innerHTML = "";
+  if (errors.length > 0) {
+    reviewEl.classList.remove("hidden");
+    const h = document.createElement("h3");
+    h.textContent = `Riepilogo errori (${errors.length})`;
+    reviewEl.appendChild(h);
+
+    errors.forEach(err => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      const userTxt = err.userSelected === null ? "Nessuna risposta" : err.userSelected;
+      div.innerHTML = `
+        <div class="review-q"></div>
+        <div class="review-ans-wrong"></div>
+        <div class="review-ans-right"></div>
+        <div class="review-exp"></div>
+      `;
+      div.querySelector(".review-q").textContent = err.q;
+      div.querySelector(".review-ans-wrong").textContent = `Tua risposta: ${userTxt}`;
+      div.querySelector(".review-ans-right").textContent = `Risposta corretta: ${err.correctText}`;
+      div.querySelector(".review-exp").textContent = err.exp;
+      reviewEl.appendChild(div);
+    });
+  } else {
+    reviewEl.classList.add("hidden");
+  }
+
+  showView("resultsView");
+}
+
+function retrySessionErrors() {
+  const errors = session.items.filter(x => x.userSelected !== x.correctText);
+  if (errors.length === 0) return;
+  const shuffleAns = document.getElementById("optShuffleAnswers").checked;
+  session = {
+    mode: "retry",
+    schedaId: session.schedaId,
+    title: `Ripeti Errori — ${session.title}`,
+    items: errors.map(e => ({
+      ...e,
+      shuffledOptions: shuffleAns ? shuffleArray(e.shuffledOptions) : [...e.shuffledOptions],
+      userSelected: null
+    })),
+    index: 0,
+    lastCount: errors.length
+  };
+  startSessionView();
+}
+
+function restartCurrentQuiz() {
+  if (session.mode === "scheda" && session.schedaId !== null) startScheda(session.schedaId);
+  else if (session.mode === "random") startRandomExam(session.lastCount);
+  else if (session.mode === "wrong") {
+    if (wrongBank.length > 0) startWrongReview();
+    else goHome();
+  } else {
+    goHome();
+  }
+}
+
+function startNextScheda() {
+  if (session.schedaId && session.schedaId < QUIZ_DATA.length) {
+    startScheda(session.schedaId + 1);
+  }
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if (document.getElementById("quizView").classList.contains("hidden")) return;
+  const item = session.items[session.index];
+  if (["1", "2", "3", "4"].includes(e.key) && item.userSelected === null) {
+    const idx = parseInt(e.key, 10) - 1;
+    if (item.shuffledOptions[idx] !== undefined) {
+      selectOption(item.shuffledOptions[idx]);
+    }
+  } else if (e.key === "Enter" || e.key === "ArrowRight") {
+    nextQuestion();
+  } else if (e.key === "ArrowLeft") {
+    prevQuestion();
+  }
+});
+
+// Init
+renderHome();
+</script>
+</body>
+</html>
